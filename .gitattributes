@@ -1,0 +1,7 @@
+# arquivos que rodam no Linux: sempre com fim de linha LF, mesmo no checkout do Windows
+*.sh text eol=lf
+*.service text eol=lf
+# pesos dos modelos de reconhecimento facial: binários, nunca converter fim de linha
+*.bin binary
+# wrapper do Maven: o mvnw roda no Linux (CI, servidor)
+java-api/mvnw text eol=lf

@@ -1,0 +1,4 @@
+# Exceções do OSV (dependências com falha conhecida) — cada uma com motivo e prazo; vencido o prazo, o CI volta a falhar.
+# Revisão N13 (04/11/2026). Dono: responsável técnico do PROJECT_ERP (RACI).
+# ml-7 (17/11/2026): as duas exceções do spring-webmvc 6.2 (GHSA-j9f9-w8pj-32f8, GHSA-pc63-qcmh-9cmg) saíram: a API foi
+# para o Spring Boot 4 (Spring 7, já corrigido) e passou a usar o Spring MVC (ADR-004). Nenhuma exceção em vigor.

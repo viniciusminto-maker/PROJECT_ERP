@@ -1,0 +1,16 @@
+# gitleaks (CI, job "segredos"): regras padrão + falsos positivos conhecidos. Revisão N13 (04/11/2026).
+# A regra generic-api-key confunde SQL "JOIN tabela x ON x.coluna = y.coluna" / "FROM tabela x WHERE x.coluna =" e "-Dloader.main=classe" com chave de API
+# (7 achados no histórico: Nr1Config, EpiRotas, LocaisRotas, ParidadeNr1, routes/epi.js, routes/locais.js). Só essas
+# formas de LINHA saem; qualquer outro segredo continua barrando o CI.
+[extend]
+useDefault = true
+
+[allowlist]
+# classes geradas pelo jOOQ (nomes de tabela em constantes, não segredo)
+paths = ['''java-api/src/main/java/com/projecterp/ponto/jooq/entities/.*''']
+description = "SQL com JOIN ... ON e nome de classe em -Dloader.main (falsos positivos de generic-api-key)"
+regexTarget = "line"
+regexes = [
+  '''(?i)\b(?:JOIN|FROM)\s+[a-z0-9_."]+\s+[a-z]{1,4}\s+(?:ON|WHERE)\s+[a-z]{1,4}\.[a-z0-9_]+\s*=''',
+  '''-Dloader\.main=com\.projecterp\.ponto\.[A-Za-z0-9_.]+''',
+]

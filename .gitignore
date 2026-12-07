@@ -1,0 +1,79 @@
+# ===== segredos (NUNCA versionar) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+local.properties
+tools/ngrok-dominio.txt
+tools/tunel-url.txt
+
+# ===== dados de clientes / backups (CPF, rostos, bancos) =====
+_backup/
+*.bak
+*.dump
+*.sql.gz
+*.csv
+backup*/
+
+# ===== gerados =====
+node_modules/
+dist/
+*.log
+api.log
+*.zip
+*.apk
+*.aab
+
+# app (Capacitor / Android): saídas de build e cópias geradas pelo "cap sync"
+ponto-mobile/node_modules/
+ponto-mobile/android/.gradle/
+ponto-mobile/android/.kotlin/
+ponto-mobile/android/.idea/
+ponto-mobile/android/build/
+ponto-mobile/android/app/build/
+ponto-mobile/android/app/src/main/assets/public/
+ponto-mobile/android/app/src/main/assets/capacitor.config.json
+ponto-mobile/android/app/src/main/assets/capacitor.plugins.json
+ponto-mobile/android/capacitor-cordova-android-plugins/
+
+# API Java (java-api): saída do Gradle
+java-api/build/
+java-api/target/
+java-api/.gradle/
+java-api/producao/
+
+# ===== binários de terceiros (baixar à parte: cloudflared / ngrok) =====
+tools/*.exe
+
+# ===== editor / sistema =====
+.claude/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# produ??o no servidor Ubuntu (marcas locais deste PC)
+producao-ubuntu.txt
+mfa.chave
+tools/ngrok-destino.txt
+
+# Python
+__pycache__/
+*.pyc
+migracao/data/
+
+# resultado da �ltima rodada dos testes autom�ticos (npm test)
+tools/teste/ultimo-resultado.txt
+
+# assinatura do APK de release (senhas da chave): nunca versionar
+ponto-mobile/android/keystore.properties
+
+# senha inicial do admin que a API grava numa instalação nova (nunca vai para o git)
+admin-senha-inicial.txt
