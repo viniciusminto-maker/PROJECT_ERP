@@ -79,7 +79,7 @@ jobs:
           retention-days: 5
       # a 2.0.2 não lia o SBOM e passava sem olhar nada (verificado em 23/10/2026); a 2.7.0 lê e falha com vulnerabilidade conhecida
       - name: dependências com falha conhecida (OSV)
-        uses: google/osv-scanner-action/osv-scanner-action@v2.7.0
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
         with:
           scan-args: |-
             --config=./osv-scanner.toml
