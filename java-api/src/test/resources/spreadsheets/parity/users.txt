@@ -1,0 +1,14 @@
+# columns
+Column[title=Login, field=login, required=false, help=, example=]
+Column[title=Base, field=tenant, required=false, help=, example=]
+Column[title=Master, field=master, required=false, help=, example=]
+Column[title=Ativo, field=active, required=false, help=, example=]
+Column[title=Empresas liberadas (códigos), field=companies, required=false, help=vazio = todas, example=]
+Column[title=Criado em, field=createdAt, required=false, help=, example=]
+Column[title=Último acesso, field=lastLoginAt, required=false, help=, example=]
+# export
+ana | t | Não | Sim | 1, 2,  | 04/03/2031 | 
+caio | t | Sim | Não |  | 02/01/1999 | 06/05/2031
+# calls
+lookups.lookups(who)
+users.list(who)

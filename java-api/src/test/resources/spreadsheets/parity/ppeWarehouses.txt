@@ -1,0 +1,26 @@
+# columns
+Column[title=Código, field=code, required=true, help=texto (até 30), example=2]
+Column[title=Nome, field=description, required=true, help=, example=ALMOXARIFADO FILIAL]
+Column[title=Ativo, field=active, required=false, help=Sim ou Não (vazio = Sim), example=Sim]
+# export
+1 | CENTRAL | Sim
+02 | FILIAL | Não
+# calls
+ppe.support()
+# existing
+[02, 1]
+# calls
+ppe.support()
+# import
+Result[row=2, key=1, action=UPDATED, message=null]
+Result[row=3, key=3, action=CREATED, message=null]
+Result[row=4, key=4, action=ERROR, message=Preencha "Nome".]
+Result[row=5, key=5, action=CREATED, message=null]
+# calls
+ppe.support()
+changeLog.around(POST, /api/ppe/warehouse, WarehouseSaveDTO[code=1, description=CENTRAL 2, active=false], work)
+ppe.saveWarehouse(WarehouseSaveDTO[code=1, description=CENTRAL 2, active=false])
+changeLog.around(POST, /api/ppe/warehouse, WarehouseSaveDTO[code=3, description=NOVO, active=true], work)
+ppe.saveWarehouse(WarehouseSaveDTO[code=3, description=NOVO, active=true])
+changeLog.around(POST, /api/ppe/warehouse, WarehouseSaveDTO[code=5, description=X, active=true], work)
+ppe.saveWarehouse(WarehouseSaveDTO[code=5, description=X, active=true])

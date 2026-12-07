@@ -1,0 +1,57 @@
+# columns
+Column[title=Código, field=code, required=true, help=número, example=500]
+Column[title=Descrição, field=description, required=true, help=, example=HORA EXTRA 60%]
+Column[title=Fator, field=factor, required=false, help=0 a 99 (ex.: 1,6), example=1,6]
+Column[title=Categoria, field=category, required=false, help=DN, NN, DE, DC, FA, DP ou vazio, example=DE]
+Column[title=DSR horista, field=hourlyDsr, required=false, help=Sim ou Não, example=]
+Column[title=DSR mensalista, field=monthlyDsr, required=false, help=Sim ou Não, example=]
+Column[title=DSR estagiário, field=internDsr, required=false, help=Sim ou Não, example=]
+Column[title=DSR professor, field=teacherDsr, required=false, help=Sim ou Não, example=]
+Column[title=No espelho, field=mirror, required=false, help=Sim ou Não, example=]
+Column[title=Web, field=web, required=false, help=Sim ou Não, example=]
+Column[title=Monetário, field=monetary, required=false, help=Sim ou Não, example=]
+Column[title=Atestado, field=medicalCertificate, required=false, help=Sim ou Não, example=]
+Column[title=Texto no espelho, field=mirrorText, required=false, help=até 30 letras (obrigatório se No espelho = Sim), example=]
+Column[title=Resumo (código), field=summary, required=false, help=código do evento de resumo/folha, example=]
+# export
+500 | HE 60 | 1.60 | DE | Sim | Não | Sim | Não | Sim | Não | Sim | Não | HE | 70
+600 | FALTA |  |  | Não | Não | Não | Não | Não | Não | Não | Não |  | 
+# calls
+events.list()
+events.get(1)
+events.summaries()
+events.get(2)
+# existing
+[500, 600]
+# calls
+events.list()
+# import
+Result[row=2, key=500, action=UPDATED, message=null]
+Result[row=3, key=501, action=CREATED, message=null]
+Result[row=4, key=abc, action=ERROR, message=Código: número inválido ("abc").]
+Result[row=5, key=502, action=ERROR, message=Resumo de código 99 não está cadastrado(a).]
+Result[row=6, key=500.7, action=CREATED, message=null]
+Result[row=7, key=600, action=ERROR, message=Fator inválido (ex.: 1,60 para hora extra 60%).]
+Result[row=8, key=503, action=ERROR, message=Natureza inválida.]
+Result[row=9, key=1e12, action=ERROR, message=Requisição inválida.]
+Result[row=10, key=NaN, action=CREATED, message=null]
+Result[row=11, key=Infinity, action=ERROR, message=Requisição inválida.]
+Result[row=12, key=-5,9, action=CREATED, message=null]
+# calls
+events.list()
+events.get(1)
+events.summaries()
+changeLog.around(PUT, /api/registrations/eventRegistrations/1, EventSaveDTO[code=500, description=HE 50, factor=1.5, category=DE, hourlyDsr=true, monthlyDsr=false, internDsr=true, teacherDsr=false, mirror=true, mirrorText=HE, web=true, monetary=true, medicalCertificate=false, summaryId=8, suggestionKind=null, inconsistencyKind=null], work)
+events.update(1, EventSaveDTO[code=500, description=HE 50, factor=1.5, category=DE, hourlyDsr=true, monthlyDsr=false, internDsr=true, teacherDsr=false, mirror=true, mirrorText=HE, web=true, monetary=true, medicalCertificate=false, summaryId=8, suggestionKind=null, inconsistencyKind=null])
+changeLog.around(POST, /api/registrations/eventRegistrations, EventSaveDTO[code=501, description=NOVO, factor=null, category=DN, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=true, mirrorText=TXT, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null], work)
+events.create(EventSaveDTO[code=501, description=NOVO, factor=null, category=DN, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=true, mirrorText=TXT, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null])
+events.list()
+changeLog.around(POST, /api/registrations/eventRegistrations, EventSaveDTO[code=500, description=X, factor=null, category=null, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=null, mirrorText=null, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null], work)
+events.create(EventSaveDTO[code=500, description=X, factor=null, category=null, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=null, mirrorText=null, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null])
+events.list()
+events.get(2)
+changeLog.around(POST, /api/registrations/eventRegistrations, EventSaveDTO[code=0, description=X, factor=null, category=null, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=null, mirrorText=null, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null], work)
+events.create(EventSaveDTO[code=0, description=X, factor=null, category=null, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=null, mirrorText=null, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null])
+events.list()
+changeLog.around(POST, /api/registrations/eventRegistrations, EventSaveDTO[code=-5, description=X, factor=null, category=null, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=null, mirrorText=null, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null], work)
+events.create(EventSaveDTO[code=-5, description=X, factor=null, category=null, hourlyDsr=null, monthlyDsr=null, internDsr=null, teacherDsr=null, mirror=null, mirrorText=null, web=null, monetary=null, medicalCertificate=null, summaryId=null, suggestionKind=null, inconsistencyKind=null])

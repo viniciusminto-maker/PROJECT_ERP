@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  API do PROJECT_ERP: Maven (wrapper ./mvnw, Maven 3.9.12, script-only), Java 25, Spring Boot 4.0, mesma base do hub-api.
+  Comandos (docs no java-api/README.md):
+    ./mvnw spotless:check test package        o que o CI roda (jar em target/projecterp-api.jar, SBOM em target/classes/META-INF/sbom/application.cdx.json)
+    ./mvnw spotless:apply                     formata o Java (palantir)
+    ./mvnw test-compile exec:java@openapi     regenera src/test/resources/openapi.yaml (o OpenApiTest confere)
+    ./mvnw -q test-compile exec:java@routes   lista as rotas (legado + Spring MVC), uma por linha
+    ./mvnw -Pjooq-codegen generate-sources    regenera as classes do jOOQ (src/main/java/.../jooq/entities) a partir do DDL
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.9</version>
+        <relativePath/>
+    </parent>
+    <groupId>com.projecterp</groupId>
+    <artifactId>projecterp-api</artifactId>
+    <version>1.0.0</version>
+    <name>projecterp-api</name>
+    <description>API do PROJECT_ERP</description>
+
+    <properties>
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lombok.version>1.18.42</lombok.version>
+        <jooq.version>3.20.21</jooq.version>
+        <springdoc.version>3.0.3</springdoc.version>
+        <archunit.version>1.4.1</archunit.version>
+        <palantir.version>2.74.0</palantir.version>
+    </properties>
+
+    <dependencies>
+        <!-- web (Spring MVC + Tomcat), segurança, validação e jOOQ; o Logback sai em todos (o log é Log4j2) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jooq</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-log4j2</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jooq</groupId>
+            <artifactId>jooq</artifactId>
+            <version>${jooq.version}</version>
+        </dependency>
+        <!-- só a geração do contrato (sem a tela do Swagger); desligado por padrão em application.properties -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.14</version>
+        </dependency>
+        <!-- Saturno import: read-only access to the Saturno SQL Server (dao/imports/SaturnoDAO); version from the Boot parent -->
+        <dependency>
+            <groupId>com.microsoft.sqlserver</groupId>
+            <artifactId>mssql-jdbc</artifactId>
+        </dependency>
+        <!-- migrações versionadas (db/Migrations roda uma trilha por base; a autoconfiguração do Spring fica desligada) -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- ordem de nomes com acento (pt-BR, ICU) -->
+        <dependency>
+            <groupId>com.ibm.icu</groupId>
+            <artifactId>icu4j</artifactId>
+            <version>78.3</version>
+        </dependency>
+        <!-- Argon2id das senhas (POL-CRIPTO-001 §7.3) e assinatura CAdES (.p7s) do AFD/AEJ (Portaria 671) -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.86</version>
+        </dependency>
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcpkix-jdk18on</artifactId>
+            <version>1.86</version>
+        </dependency>
+        <!-- PDF e Excel: documentos e EPI -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.8</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>commons-logging</groupId>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.5.1</version>
+        </dependency>
+        <!-- Word (.docx) -> HTML for the documents to sign: the official Java port of mammoth (BSD-2), no dependencies -->
+        <!-- sanitizes uploaded document HTML (allowlist, not regex) -->
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.23.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.zwobble.mammoth</groupId>
+            <artifactId>mammoth</artifactId>
+            <version>1.13.0</version>
+        </dependency>
+        <!-- WebP: ImageIO com o libwebp nativo embutido -->
+        <dependency>
+            <groupId>com.github.usefulness</groupId>
+            <artifactId>webp-imageio</artifactId>
+            <version>0.11.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- arquitetura em camadas (ADR-002/ADR-004) -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>${archunit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- target/projecterp-api.jar: é o que o iniciar-api-java.cmd, o pacote do CI e o Ubuntu rodam -->
+        <finalName>projecterp-api</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <parameters>true</parameters>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.projecterp.ponto.Main</mainClass>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <!-- formatação automática do Java (uma instrução por linha, 4 espaços); o CI roda spotless:check -->
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>3.0.0</version>
+                <configuration>
+                    <lineEndings>GIT_ATTRIBUTES</lineEndings>
+                    <java>
+                        <includes>
+                            <include>src/**/*.java</include>
+                        </includes>
+                        <!-- gerado pelo jOOQ: nunca editado à mão -->
+                        <excludes>
+                            <exclude>src/main/java/com/projecterp/ponto/jooq/entities/**</exclude>
+                        </excludes>
+                        <palantirJavaFormat>
+                            <version>${palantir.version}</version>
+                        </palantirJavaFormat>
+                    </java>
+                </configuration>
+            </plugin>
+            <!-- SBOM (lista de dependências) para o CI: o spring-boot-starter-parent já roda o cyclonedx-maven-plugin
+                 (target/classes/META-INF/sbom/application.cdx.json, também dentro do jar). Só as dependências da API: os
+                 plugins, como o formatador, não entram -->
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+            </plugin>
+            <!-- ferramentas sem banco: contrato OpenAPI e lista de rotas (eram as tarefas gerarOpenApi e RouteLister do Gradle) -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+                    <execution>
+                        <id>openapi</id>
+                        <configuration>
+                            <mainClass>com.projecterp.ponto.tools.OpenApiGenerator</mainClass>
+                            <arguments>
+                                <argument>${project.basedir}/src/test/resources/openapi.yaml</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>routes</id>
+                        <configuration>
+                            <mainClass>com.projecterp.ponto.tools.RouteLister</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
+                <configuration>
+                    <!-- the tools live in src/test (they are not part of the jar) -->
+                    <classpathScope>test</classpathScope>
+                    <cleanupDaemonThreads>false</cleanupDaemonThreads>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!--
+          Geração das classes do jOOQ sem banco (não é permitido subir PostgreSQL nesta máquina): o DDLDatabase lê um DDL
+          filtrado que o tools/jooq/ddl-para-jooq.js (nesta pasta) monta das migrações Flyway (db/base, cuja V1 é a estrutura do Saturno, e db/master).
+          As classes ficam versionadas em src/main/java/com/projecterp/ponto/jooq/entities (como no hub-api).
+            node tools/jooq/ddl-para-jooq.js && ./mvnw -Pjooq-codegen generate-sources
+        -->
+        <profile>
+            <id>jooq-codegen</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.jooq</groupId>
+                        <artifactId>jooq-codegen-maven</artifactId>
+                        <version>${jooq.version}</version>
+                        <executions>
+                            <execution>
+                                <id>jooq-ddl</id>
+                                <phase>generate-sources</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.jooq</groupId>
+                                <artifactId>jooq-meta-extensions</artifactId>
+                                <version>${jooq.version}</version>
+                            </dependency>
+                        </dependencies>
+                        <configuration>
+                            <generator>
+                                <name>org.jooq.codegen.JavaGenerator</name>
+                                <database>
+                                    <name>org.jooq.meta.extensions.ddl.DDLDatabase</name>
+                                    <properties>
+                                        <property>
+                                            <key>scripts</key>
+                                            <value>${project.build.directory}/jooq-ddl/schema.sql</value>
+                                        </property>
+                                        <property>
+                                            <key>sort</key>
+                                            <value>none</value>
+                                        </property>
+                                        <property>
+                                            <key>defaultNameCase</key>
+                                            <value>lower</value>
+                                        </property>
+                                    </properties>
+                                    <includes>.*</includes>
+                                    <excludes>flyway_schema_history|migracoes_.*</excludes>
+                                    <!-- todo json do banco é jsonb (o interpretador do DDL só conhece json) -->
+                                    <forcedTypes>
+                                        <forcedType>
+                                            <name>JSONB</name>
+                                            <includeTypes>JSON</includeTypes>
+                                        </forcedType>
+                                    </forcedTypes>
+                                    <schemata>
+                                        <schema>
+                                            <inputSchema>tenant</inputSchema>
+                                        </schema>
+                                        <schema>
+                                            <inputSchema>master</inputSchema>
+                                        </schema>
+                                    </schemata>
+                                </database>
+                                <generate>
+                                    <deprecated>false</deprecated>
+                                    <records>false</records>
+                                    <pojos>false</pojos>
+                                    <javaTimeTypes>true</javaTimeTypes>
+                                    <indexes>false</indexes>
+                                    <sequences>false</sequences>
+                                </generate>
+                                <target>
+                                    <packageName>com.projecterp.ponto.jooq.entities</packageName>
+                                    <directory>${project.basedir}/src/main/java</directory>
+                                    <clean>true</clean>
+                                </target>
+                            </generator>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

@@ -1,0 +1,24 @@
+# columns
+Column[title=Código, field=code, required=true, help=número, example=10]
+Column[title=Descrição, field=description, required=true, help=, example=DEPARTAMENTO]
+# export
+10 | VENDAS
+011 | COMPRAS
+12 | 
+# calls
+lookups.lookups(who)
+# existing
+[011, 10, 12]
+# calls
+lookups.lookups(who)
+# import
+Result[row=2, key=10, action=UNCHANGED, message=já cadastrado]
+Result[row=3, key=20, action=CREATED, message=null]
+Result[row=4, key=2x, action=ERROR, message=Código: número inválido ("2x").]
+Result[row=5, key=21.9, action=ERROR, message=Descrição grande demais.]
+Result[row=6, key=22, action=ERROR, message=Preencha "Descrição".]
+# calls
+lookups.lookups(who)
+changeLog.around(POST, /api/lookups/departments, LookupCreateDTO[code=20, description=NOVO], work)
+lookups.create(departments, LookupCreateDTO[code=20, description=NOVO], who)
+lookups.lookups(who)

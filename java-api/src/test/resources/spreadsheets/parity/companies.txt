@@ -1,0 +1,59 @@
+# columns
+Column[title=Código, field=code, required=true, help=número da empresa, example=1]
+Column[title=Razão social, field=legalName, required=true, help=, example=EMPRESA EXEMPLO LTDA]
+Column[title=Nome fantasia, field=tradeName, required=false, help=, example=EXEMPLO]
+Column[title=Tipo do documento, field=documentType, required=false, help=CNPJ ou CPF (vazio = CNPJ), example=CNPJ]
+Column[title=CNPJ/CPF, field=document, required=true, help=com ou sem pontuação; CNPJ alfanumérico aceito, example=12.345.678/0001-95]
+Column[title=CEI, field=cei, required=false, help=, example=]
+Column[title=CAEPF, field=caepf, required=false, help=14 dígitos, example=]
+Column[title=CNO, field=cno, required=false, help=12 dígitos, example=]
+Column[title=Inscrição estadual, field=stateRegistration, required=false, help=, example=]
+Column[title=CEP, field=zipCode, required=false, help=8 dígitos, example=15910-000]
+Column[title=Endereço, field=address, required=false, help=rua/avenida, example=RUA DAS FLORES]
+Column[title=Número, field=number, required=false, help=, example=100]
+Column[title=Complemento, field=complement, required=false, help=, example=]
+Column[title=Bairro, field=district, required=false, help=, example=CENTRO]
+Column[title=Cidade, field=city, required=false, help=nome da cidade (com a UF ao lado), example=MONTE ALTO]
+Column[title=UF, field=state, required=false, help=sigla, example=SP]
+Column[title=Telefone, field=phone, required=false, help=, example=]
+Column[title=Início do período, field=periodStart, required=false, help=dd/mm/aaaa, example=]
+Column[title=Fim do período, field=periodEnd, required=false, help=dd/mm/aaaa, example=]
+# export
+1 | EMPRESA UM | UM | CNPJ | 12.345.678/0001-95 |  |  |  | ISENTO | 15910-000 | RUA A | 100 |  | CENTRO | MONTE ALTO | SP | 1633334444 | 01/01/2031 | 
+# calls
+companies.list(who)
+# existing
+[1]
+# calls
+companies.list(who)
+# import
+Result[row=2, key=1, action=UPDATED, message=null]
+Result[row=3, key=1, action=UPDATED, message=null]
+Result[row=4, key=2, action=CREATED, message=null]
+Result[row=5, key=abc, action=ERROR, message=Requisição inválida.]
+Result[row=6, key=7, action=ERROR, message=Requisição inválida.]
+Result[row=7, key=8, action=ERROR, message=Razão social grande demais.]
+Result[row=8, key=+10, action=CREATED, message=null]
+Result[row=9, key=null, action=CREATED, message=null]
+Result[row=10, key=1.5, action=ERROR, message=Requisição inválida.]
+Result[row=11, key=99999999999, action=ERROR, message=Requisição inválida.]
+Result[row=12, key=012, action=ERROR, message=Requisição inválida.]
+Result[row=13, key=, action=ERROR, message=Preencha "Código".]
+Result[row=14, key=15, action=ERROR, message=Início do período: data inválida ("aa/bb"), use dd/mm/aaaa.]
+# calls
+companies.list(who)
+companies.getById(5, who)
+changeLog.around(PUT, /api/registrations/companies/5, CompanySaveDTO[code=1, legalName=NOVA RAZAO, tradeName=UM, documentType=CNPJ, document=12.345.678/0001-95, cei=null, caepf=, cno=null, stateRegistration=ISENTO, zipCode=15910-000, address=RUA A, number=100, complement=null, district=CENTRO, cityId=null, city=TAQUARITINGA, state=SP, phone=1633334444, hourBankReceiptMessage=MENSAGEM, periodStart=2031-01-01, periodEnd=2031-12-31, logoBase64=null, removeLogo=null], work)
+companies.update(5, CompanySaveDTO[code=1, legalName=NOVA RAZAO, tradeName=UM, documentType=CNPJ, document=12.345.678/0001-95, cei=null, caepf=, cno=null, stateRegistration=ISENTO, zipCode=15910-000, address=RUA A, number=100, complement=null, district=CENTRO, cityId=null, city=TAQUARITINGA, state=SP, phone=1633334444, hourBankReceiptMessage=MENSAGEM, periodStart=2031-01-01, periodEnd=2031-12-31, logoBase64=null, removeLogo=null], who)
+companies.getById(5, who)
+changeLog.around(PUT, /api/registrations/companies/5, CompanySaveDTO[code=1, legalName=EMPRESA UM, tradeName=UM, documentType=CNPJ, document=12.345.678/0001-95, cei=null, caepf=, cno=null, stateRegistration=ISENTO, zipCode=15910000, address=RUA A, number=100, complement=null, district=CENTRO, cityId=77, city=MONTE ALTO, state=SP, phone=1633334444, hourBankReceiptMessage=MENSAGEM, periodStart=2031-02-03, periodEnd=null, logoBase64=null, removeLogo=null], work)
+companies.update(5, CompanySaveDTO[code=1, legalName=EMPRESA UM, tradeName=UM, documentType=CNPJ, document=12.345.678/0001-95, cei=null, caepf=, cno=null, stateRegistration=ISENTO, zipCode=15910000, address=RUA A, number=100, complement=null, district=CENTRO, cityId=77, city=MONTE ALTO, state=SP, phone=1633334444, hourBankReceiptMessage=MENSAGEM, periodStart=2031-02-03, periodEnd=null, logoBase64=null, removeLogo=null], who)
+changeLog.around(POST, /api/registrations/companies, CompanySaveDTO[code=2, legalName=DOIS, tradeName=null, documentType=null, document=123, cei=null, caepf=null, cno=null, stateRegistration=null, zipCode=null, address=null, number=null, complement=null, district=null, cityId=null, city=null, state=null, phone=null, hourBankReceiptMessage=null, periodStart=2031-02-01, periodEnd=null, logoBase64=null, removeLogo=null], work)
+companies.create(CompanySaveDTO[code=2, legalName=DOIS, tradeName=null, documentType=null, document=123, cei=null, caepf=null, cno=null, stateRegistration=null, zipCode=null, address=null, number=null, complement=null, district=null, cityId=null, city=null, state=null, phone=null, hourBankReceiptMessage=null, periodStart=2031-02-01, periodEnd=null, logoBase64=null, removeLogo=null], who)
+companies.list(who)
+changeLog.around(POST, /api/registrations/companies, CompanySaveDTO[code=10, legalName=MAIS, tradeName=null, documentType=null, document=null, cei=null, caepf=null, cno=null, stateRegistration=null, zipCode=null, address=null, number=null, complement=null, district=null, cityId=null, city=null, state=null, phone=null, hourBankReceiptMessage=null, periodStart=null, periodEnd=null, logoBase64=null, removeLogo=null], work)
+companies.create(CompanySaveDTO[code=10, legalName=MAIS, tradeName=null, documentType=null, document=null, cei=null, caepf=null, cno=null, stateRegistration=null, zipCode=null, address=null, number=null, complement=null, district=null, cityId=null, city=null, state=null, phone=null, hourBankReceiptMessage=null, periodStart=null, periodEnd=null, logoBase64=null, removeLogo=null], who)
+companies.list(who)
+changeLog.around(POST, /api/registrations/companies, CompanySaveDTO[code=null, legalName=NULO, tradeName=null, documentType=null, document=null, cei=null, caepf=null, cno=null, stateRegistration=null, zipCode=null, address=null, number=null, complement=null, district=null, cityId=null, city=null, state=null, phone=null, hourBankReceiptMessage=null, periodStart=null, periodEnd=null, logoBase64=null, removeLogo=null], work)
+companies.create(CompanySaveDTO[code=null, legalName=NULO, tradeName=null, documentType=null, document=null, cei=null, caepf=null, cno=null, stateRegistration=null, zipCode=null, address=null, number=null, complement=null, district=null, cityId=null, city=null, state=null, phone=null, hourBankReceiptMessage=null, periodStart=null, periodEnd=null, logoBase64=null, removeLogo=null], who)
+companies.list(who)

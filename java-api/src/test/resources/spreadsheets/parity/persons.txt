@@ -1,0 +1,75 @@
+# columns
+Column[title=Crachá, field=badge, required=true, help=só números (até 18), example=1001]
+Column[title=Nome, field=name, required=true, help=, example=MARIA DA SILVA]
+Column[title=Folha, field=payrollCode, required=false, help=código na folha (vazio = crachá), example=]
+Column[title=CPF, field=cpf, required=false, help=, example=123.456.789-09]
+Column[title=PIS, field=pis, required=false, help=, example=]
+Column[title=Admissão, field=admissionDate, required=true, help=dd/mm/aaaa, example=01/02/<year>]
+Column[title=Nascimento, field=birthDate, required=false, help=dd/mm/aaaa, example=]
+Column[title=Sexo, field=sex, required=false, help=M ou F, example=F]
+Column[title=Empresa (código), field=companyCode, required=true, help=código do cadastro de empresa, example=1]
+Column[title=Departamento (código), field=departmentCode, required=true, help=código do cadastro de departamento, example=]
+Column[title=Centro de custo (código), field=costCenterCode, required=true, help=código do cadastro de centro de custo, example=]
+Column[title=Cargo (código), field=jobTitleCode, required=true, help=código do cadastro de cargo, example=]
+Column[title=Horário (código), field=scheduleCode, required=true, help=código do cadastro de horário (ao alterar, troca a partir de hoje), example=]
+Column[title=Parâmetro (código), field=parameterCode, required=true, help=código do cadastro de parâmetro, example=]
+Column[title=Calendário (código), field=calendarCode, required=false, help=código do cadastro, example=]
+Column[title=Tolerância de atraso (código), field=lateToleranceCode, required=false, help=código do cadastro, example=]
+Column[title=Tolerância de hora extra (código), field=overtimeToleranceCode, required=false, help=código do cadastro, example=]
+Column[title=Localização (código), field=locationCode, required=false, help=código do cadastro, example=]
+Column[title=Tipo, field=category, required=false, help=Mensalista, Horista, Estagiário ou Professor, example=Mensalista]
+Column[title=Base mensal (horas), field=monthlyHours, required=false, help=padrão 220, example=220]
+Column[title=Salário, field=salary, required=false, help=, example=]
+Column[title=DDD telefone, field=phoneAreaCode, required=false, help=, example=]
+Column[title=Telefone, field=phone, required=false, help=, example=]
+Column[title=DDD celular, field=mobileAreaCode, required=false, help=, example=]
+Column[title=Celular, field=mobile, required=false, help=, example=]
+Column[title=E-mail, field=email, required=false, help=, example=]
+Column[title=Insalubridade, field=unhealthy, required=false, help=, example=]
+Column[title=Periculosidade, field=hazardous, required=false, help=, example=]
+Column[title=Duplo vínculo, field=dualLink, required=false, help=Sim ou Não (mesmo CPF em outro cadastro ativo), example=]
+Column[title=Vínculo, field=linkNumber, required=false, help=1 a 9 (com duplo vínculo), example=]
+# export
+1001 | MARIA | 1001 | 12345678909 | 12345678901 | 01/02/2031 | 04/05/1990 | F | 1 | 2 | 3 | 4 | 100 | 5 | 6 |  |  |  | Mensalista | 220 | 2000.00 | 16 | 33334444 |  |  | maria@x.com | Sim | Não | Não | 3
+1002 | JOAO |  |  |  |  |  |  | 1 | 2 | 3 | 4 | 100 | 5 |  |  |  |  | Estagiário | 7.33 |  |  |  |  |  |  | Não | Não | Sim | 
+# calls
+persons.list(ListQuery[page=1, pageSize=200, q=null, status=all, face=null, sort=null, dir=asc], who)
+persons.detail(10, who)
+persons.detail(11, who)
+# existing
+[1001, 1002]
+# calls
+persons.list(ListQuery[page=1, pageSize=200, q=null, status=all, face=null, sort=null, dir=asc], who)
+# import
+Result[row=2, key=1001, action=UPDATED, message=horário trocado a partir de hoje]
+Result[row=3, key=1002, action=UPDATED, message=null]
+Result[row=4, key=2000, action=CREATED, message=null]
+Result[row=5, key=2001, action=ERROR, message=Preencha "Nome".]
+Result[row=6, key=2002, action=ERROR, message=Tipo: use Mensalista, Horista, Estagiário ou Professor.]
+Result[row=7, key=2003, action=ERROR, message=Use Sim ou Não (veio "talvez").]
+Result[row=8, key=1001, action=ERROR, message=Horário de código 999 não está cadastrado(a).]
+Result[row=9, key=1002, action=ERROR, message=Sexo inválido.]
+Result[row=10, key=2004, action=CREATED, message=null]
+Result[row=11, key=2000, action=UPDATED, message=null]
+# calls
+persons.list(ListQuery[page=1, pageSize=200, q=null, status=all, face=null, sort=null, dir=asc], who)
+persons.detail(10, who)
+changeLog.around(PUT, /api/persons/10, PersonSaveDTO[name=MARIA SOUZA, badge=1001, payrollCode=1001, pis=12345678901, companyCode=1, departmentCode=2, costCenterCode=3, jobTitleCode=4, scheduleCode=101, parameterCode=5, calendarCode=6, lateToleranceCode=, overtimeToleranceCode=, locationCode=, admissionDate=2031-02-01, salary=null, category=1, monthlyHours=220, birthDate=1990-05-04, cpf=12345678909, linkNumber=2, sex=F, phoneAreaCode=16, phone=33334444, mobileAreaCode=, mobile=, email=maria@x.com, unhealthy=true, hazardous=false, dualLink=false], work)
+persons.update(10, PersonSaveDTO[name=MARIA SOUZA, badge=1001, payrollCode=1001, pis=12345678901, companyCode=1, departmentCode=2, costCenterCode=3, jobTitleCode=4, scheduleCode=101, parameterCode=5, calendarCode=6, lateToleranceCode=, overtimeToleranceCode=, locationCode=, admissionDate=2031-02-01, salary=null, category=1, monthlyHours=220, birthDate=1990-05-04, cpf=12345678909, linkNumber=2, sex=F, phoneAreaCode=16, phone=33334444, mobileAreaCode=, mobile=, email=maria@x.com, unhealthy=true, hazardous=false, dualLink=false], who)
+schedules.list()
+changeLog.around(PUT, /api/persons/10/workday, WorkdaySaveDTO[type=H, scheduleId=3, rosterId=null, start=<today>, end=null, confirm=null], work)
+workday.changeFrom(10, WorkdaySaveDTO[type=H, scheduleId=3, rosterId=null, start=<today>, end=null, confirm=null], who)
+persons.detail(11, who)
+changeLog.around(PUT, /api/persons/11, PersonSaveDTO[name=JOAO SILVA, badge=1002, payrollCode=, pis=, companyCode=1, departmentCode=2, costCenterCode=3, jobTitleCode=4, scheduleCode=100, parameterCode=5, calendarCode=, lateToleranceCode=, overtimeToleranceCode=, locationCode=, admissionDate=, salary=null, category=2, monthlyHours=7.33, birthDate=, cpf=, linkNumber=null, sex=, phoneAreaCode=, phone=, mobileAreaCode=, mobile=, email=, unhealthy=false, hazardous=false, dualLink=true], work)
+persons.update(11, PersonSaveDTO[name=JOAO SILVA, badge=1002, payrollCode=, pis=, companyCode=1, departmentCode=2, costCenterCode=3, jobTitleCode=4, scheduleCode=100, parameterCode=5, calendarCode=, lateToleranceCode=, overtimeToleranceCode=, locationCode=, admissionDate=, salary=null, category=2, monthlyHours=7.33, birthDate=, cpf=, linkNumber=null, sex=, phoneAreaCode=, phone=, mobileAreaCode=, mobile=, email=, unhealthy=false, hazardous=false, dualLink=true], who)
+changeLog.around(POST, /api/persons, PersonSaveDTO[name=NOVO, badge=2000, payrollCode=null, pis=null, companyCode=1, departmentCode=null, costCenterCode=null, jobTitleCode=null, scheduleCode=null, parameterCode=null, calendarCode=null, lateToleranceCode=null, overtimeToleranceCode=null, locationCode=null, admissionDate=2031-03-01, salary=1500.5, category=3, monthlyHours=null, birthDate=null, cpf=null, linkNumber=null, sex=null, phoneAreaCode=null, phone=null, mobileAreaCode=null, mobile=null, email=null, unhealthy=null, hazardous=true, dualLink=true], work)
+persons.create(PersonSaveDTO[name=NOVO, badge=2000, payrollCode=null, pis=null, companyCode=1, departmentCode=null, costCenterCode=null, jobTitleCode=null, scheduleCode=null, parameterCode=null, calendarCode=null, lateToleranceCode=null, overtimeToleranceCode=null, locationCode=null, admissionDate=2031-03-01, salary=1500.5, category=3, monthlyHours=null, birthDate=null, cpf=null, linkNumber=null, sex=null, phoneAreaCode=null, phone=null, mobileAreaCode=null, mobile=null, email=null, unhealthy=null, hazardous=true, dualLink=true], who)
+persons.detail(10, who)
+changeLog.around(PUT, /api/persons/10, PersonSaveDTO[name=MARIA, badge=1001, payrollCode=1001, pis=12345678901, companyCode=1, departmentCode=2, costCenterCode=3, jobTitleCode=4, scheduleCode=999, parameterCode=5, calendarCode=6, lateToleranceCode=, overtimeToleranceCode=, locationCode=, admissionDate=2031-02-01, salary=2000.00, category=0, monthlyHours=220.0, birthDate=1990-05-04, cpf=12345678909, linkNumber=3, sex=F, phoneAreaCode=16, phone=33334444, mobileAreaCode=, mobile=, email=maria@x.com, unhealthy=true, hazardous=false, dualLink=false], work)
+persons.update(10, PersonSaveDTO[name=MARIA, badge=1001, payrollCode=1001, pis=12345678901, companyCode=1, departmentCode=2, costCenterCode=3, jobTitleCode=4, scheduleCode=999, parameterCode=5, calendarCode=6, lateToleranceCode=, overtimeToleranceCode=, locationCode=, admissionDate=2031-02-01, salary=2000.00, category=0, monthlyHours=220.0, birthDate=1990-05-04, cpf=12345678909, linkNumber=3, sex=F, phoneAreaCode=16, phone=33334444, mobileAreaCode=, mobile=, email=maria@x.com, unhealthy=true, hazardous=false, dualLink=false], who)
+persons.detail(11, who)
+changeLog.around(POST, /api/persons, PersonSaveDTO[name=Y, badge=2004, payrollCode=null, pis=null, companyCode=null, departmentCode=null, costCenterCode=null, jobTitleCode=null, scheduleCode=null, parameterCode=null, calendarCode=null, lateToleranceCode=null, overtimeToleranceCode=null, locationCode=null, admissionDate=2031-01-01, salary=1000.0, category=null, monthlyHours=null, birthDate=null, cpf=null, linkNumber=null, sex=null, phoneAreaCode=null, phone=null, mobileAreaCode=null, mobile=null, email=null, unhealthy=null, hazardous=null, dualLink=null], work)
+persons.create(PersonSaveDTO[name=Y, badge=2004, payrollCode=null, pis=null, companyCode=null, departmentCode=null, costCenterCode=null, jobTitleCode=null, scheduleCode=null, parameterCode=null, calendarCode=null, lateToleranceCode=null, overtimeToleranceCode=null, locationCode=null, admissionDate=2031-01-01, salary=1000.0, category=null, monthlyHours=null, birthDate=null, cpf=null, linkNumber=null, sex=null, phoneAreaCode=null, phone=null, mobileAreaCode=null, mobile=null, email=null, unhealthy=null, hazardous=null, dualLink=null], who)
+persons.detail(99, who)
+changeLog.around(PUT, /api/persons/99, PersonSaveDTO[name=DE NOVO, badge=2000, payrollCode=null, pis=null, companyCode=null, departmentCode=null, costCenterCode=null, jobTitleCode=null, scheduleCode=null, parameterCode=null, calendarCode=null, lateToleranceCode=null, overtimeToleranceCode=null, locationCode=null, admissionDate=null, salary=null, category=null, monthlyHours=null, birthDate=null, cpf=null, linkNumber=null, sex=null, phoneAreaCode=null, phone=null, mobileAreaCode=null, mobile=null, email=null, unhealthy=null, hazardous=null, dualLink=null], work)
+persons.update(99, PersonSaveDTO[name=DE NOVO, badge=2000, payrollCode=null, pis=null, companyCode=null, departmentCode=null, costCenterCode=null, jobTitleCode=null, scheduleCode=null, parameterCode=null, calendarCode=null, lateToleranceCode=null, overtimeToleranceCode=null, locationCode=null, admissionDate=null, salary=null, category=null, monthlyHours=null, birthDate=null, cpf=null, linkNumber=null, sex=null, phoneAreaCode=null, phone=null, mobileAreaCode=null, mobile=null, email=null, unhealthy=null, hazardous=null, dualLink=null], who)

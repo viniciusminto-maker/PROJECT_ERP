@@ -1,0 +1,36 @@
+# columns
+Column[title=Código, field=code, required=true, help=número, example=1]
+Column[title=Descrição, field=description, required=true, help=, example=12X36]
+Column[title=Início do ciclo, field=start, required=true, help=dd/mm/aaaa (primeiro dia da sequência), example=01/01/<year>]
+Column[title=Sequência, field=sequence, required=true, help=ex.: T101 F (12x36) ou T101 T101 T101 T101 T101 F D, example=T101 F]
+Column[title=Horas base, field=baseHours, required=false, help=número, example=]
+# export
+1 | 12X36 | 01/01/2031 | T101 F | 12
+# calls
+rosters.list()
+rosters.getById(8)
+# existing
+[1]
+# calls
+rosters.list()
+# import
+Result[row=2, key=1, action=UPDATED, message=null]
+Result[row=3, key=1, action=UPDATED, message=null]
+Result[row=4, key=2, action=CREATED, message=null]
+Result[row=5, key=3, action=ERROR, message=Preencha "Início do ciclo".]
+Result[row=6, key=4, action=ERROR, message=Preencha "Sequência".]
+Result[row=7, key=5, action=ERROR, message=Horário de código 999 não está cadastrado(a).]
+Result[row=8, key=6, action=ERROR, message=Sequência: "TX" não é T + código do horário, F ou D.]
+Result[row=9, key=7, action=ERROR, message=Requisição inválida.]
+# calls
+rosters.list()
+rosters.getById(8)
+changeLog.around(PUT, /api/registrations/rosters/8, RosterSaveDTO[code=1, description=12X36 B, start=2031-01-01, baseHours=7, dsr=true, restDayOff=false, nightShiftBonus=true, holidayAsNormalDay=false, sundayAsNormalDay=false, absenceOnHoliday=true, vacationAsNormalDay=false, compensatedBridge=false, days=[RosterDayInputDTO[type=T, scheduleId=3], RosterDayInputDTO[type=F, scheduleId=null]]], work)
+rosters.update(8, RosterSaveDTO[code=1, description=12X36 B, start=2031-01-01, baseHours=7, dsr=true, restDayOff=false, nightShiftBonus=true, holidayAsNormalDay=false, sundayAsNormalDay=false, absenceOnHoliday=true, vacationAsNormalDay=false, compensatedBridge=false, days=[RosterDayInputDTO[type=T, scheduleId=3], RosterDayInputDTO[type=F, scheduleId=null]]], who)
+rosters.getById(8)
+schedules.list()
+changeLog.around(PUT, /api/registrations/rosters/8, RosterSaveDTO[code=1, description=12X36 C, start=2031-02-01, baseHours=12, dsr=true, restDayOff=false, nightShiftBonus=true, holidayAsNormalDay=false, sundayAsNormalDay=false, absenceOnHoliday=true, vacationAsNormalDay=false, compensatedBridge=false, days=[RosterDayInputDTO[type=T, scheduleId=3], RosterDayInputDTO[type=F, scheduleId=null], RosterDayInputDTO[type=D, scheduleId=null], RosterDayInputDTO[type=T, scheduleId=3]]], work)
+rosters.update(8, RosterSaveDTO[code=1, description=12X36 C, start=2031-02-01, baseHours=12, dsr=true, restDayOff=false, nightShiftBonus=true, holidayAsNormalDay=false, sundayAsNormalDay=false, absenceOnHoliday=true, vacationAsNormalDay=false, compensatedBridge=false, days=[RosterDayInputDTO[type=T, scheduleId=3], RosterDayInputDTO[type=F, scheduleId=null], RosterDayInputDTO[type=D, scheduleId=null], RosterDayInputDTO[type=T, scheduleId=3]]], who)
+changeLog.around(POST, /api/registrations/rosters, RosterSaveDTO[code=2, description=NOVA, start=2031-03-01, baseHours=null, dsr=null, restDayOff=null, nightShiftBonus=null, holidayAsNormalDay=null, sundayAsNormalDay=null, absenceOnHoliday=null, vacationAsNormalDay=null, compensatedBridge=null, days=[RosterDayInputDTO[type=T, scheduleId=3], RosterDayInputDTO[type=F, scheduleId=null]]], work)
+rosters.create(RosterSaveDTO[code=2, description=NOVA, start=2031-03-01, baseHours=null, dsr=null, restDayOff=null, nightShiftBonus=null, holidayAsNormalDay=null, sundayAsNormalDay=null, absenceOnHoliday=null, vacationAsNormalDay=null, compensatedBridge=null, days=[RosterDayInputDTO[type=T, scheduleId=3], RosterDayInputDTO[type=F, scheduleId=null]]], who)
+rosters.list()

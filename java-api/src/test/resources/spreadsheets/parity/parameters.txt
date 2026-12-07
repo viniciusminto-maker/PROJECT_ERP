@@ -1,0 +1,44 @@
+# columns
+Column[title=Código, field=code, required=true, help=número, example=10]
+Column[title=Descrição, field=description, required=true, help=, example=BANCO DE HORAS]
+Column[title=Modalidade, field=mode, required=true, help=Banco de horas, Hora extra ou Compensação mensal, example=Banco de horas]
+Column[title=% extra semana, field=weekdaysPercent, required=false, help=50 a 300 (hora extra), example=]
+Column[title=% extra sábado, field=saturdayPercent, required=false, help=50 a 300 (hora extra), example=]
+Column[title=% extra domingo, field=sundayPercent, required=false, help=50 a 300 (hora extra), example=]
+Column[title=DSR no banco, field=weeklyRestBank, required=false, help=he100, bh100 ou bh11, example=]
+Column[title=DSR na compensação, field=weeklyRestCompensation, required=false, help=pagar100 ou comp11, example=]
+# export
+1 | BANCO | Banco de horas |  |  |  | bh100 | 
+2 | EXTRA | Hora extra | 55.5 |  | 100 |  | 
+3 | COMP | Compensação mensal |  |  |  |  | comp11
+4 | OUTRO | Outro (ajustado na tela) |  |  |  |  | 
+5 | QUEBRADO |  |  |  |  |  | 
+# calls
+parameters.list()
+simpleParameters.get(1)
+simpleParameters.get(2)
+simpleParameters.get(3)
+simpleParameters.get(4)
+simpleParameters.get(5)
+# existing
+[1, 2, 3, 4, 5]
+# calls
+parameters.list()
+# import
+Result[row=2, key=1, action=UNCHANGED, message=parâmetro já existe (ajuste pela tela)]
+Result[row=3, key=10, action=CREATED, message=null]
+Result[row=4, key=11, action=CREATED, message=null]
+Result[row=5, key=12, action=CREATED, message=null]
+Result[row=6, key=13, action=ERROR, message=% domingo: número inválido ("abc").]
+Result[row=7, key=x, action=ERROR, message=Código: número inválido ("x").]
+# calls
+parameters.list()
+changeLog.around(POST, /api/registrations/parameters/simple, SimpleParameterSaveDTO[code=10, description=NOVO, mode=overtime, percentages=SimplePercentagesInputDTO[weekdays=50.0, saturday=75.5, sunday=100.0], weeklyRestBank=bank, weeklyRestCompensation=pay100], work)
+simpleParameters.save(SimpleParameterSaveDTO[code=10, description=NOVO, mode=overtime, percentages=SimplePercentagesInputDTO[weekdays=50.0, saturday=75.5, sunday=100.0], weeklyRestBank=bank, weeklyRestCompensation=pay100], 0, who)
+parameters.list()
+changeLog.around(POST, /api/registrations/parameters/simple, SimpleParameterSaveDTO[code=11, description=X, mode=compensation, percentages=SimplePercentagesInputDTO[weekdays=50.0, saturday=60.0, sunday=100.0], weeklyRestBank=overtime100, weeklyRestCompensation=outra], work)
+simpleParameters.save(SimpleParameterSaveDTO[code=11, description=X, mode=compensation, percentages=SimplePercentagesInputDTO[weekdays=50.0, saturday=60.0, sunday=100.0], weeklyRestBank=overtime100, weeklyRestCompensation=outra], 0, who)
+parameters.list()
+changeLog.around(POST, /api/registrations/parameters/simple, SimpleParameterSaveDTO[code=12, description=X, mode=nada, percentages=SimplePercentagesInputDTO[weekdays=50.0, saturday=60.0, sunday=100.0], weeklyRestBank=x, weeklyRestCompensation=pay100], work)
+simpleParameters.save(SimpleParameterSaveDTO[code=12, description=X, mode=nada, percentages=SimplePercentagesInputDTO[weekdays=50.0, saturday=60.0, sunday=100.0], weeklyRestBank=x, weeklyRestCompensation=pay100], 0, who)
+parameters.list()

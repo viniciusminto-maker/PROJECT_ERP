@@ -1,0 +1,37 @@
+# columns
+Column[title=Perfil (código), field=code, required=true, help=texto, example=SOLDADOR]
+Column[title=Perfil (descrição), field=description, required=true, help=, example=SOLDADOR]
+Column[title=Material (código), field=material, required=false, help=código do material, example=LUVA01]
+Column[title=Quantidade, field=quantity, required=false, help=padrão 1, example=1]
+Column[title=Troca (dias), field=replacementDays, required=false, help=, example=90]
+Column[title=Cargos (códigos), field=jobTitles, required=false, help=ex.: 10, 12, example=10]
+Column[title=Ativo, field=active, required=false, help=Sim ou Não (vazio = Sim), example=Sim]
+# export
+SOLD | SOLDADOR | LUVA01 | 2 | 90 | 10, 12 | Sim
+SOLD | SOLDADOR | BOTA | 1 |  |  | 
+VAZIO | SEM MATERIAL |  |  |  |  | Não
+# calls
+ppe.profiles()
+ppe.jobTitles()
+ppe.materials(true)
+# existing
+[sold, vazio]
+# calls
+ppe.profiles()
+# import
+Result[row=2, key=sold, action=UPDATED, message=null]
+Result[row=3, key=sold, action=UPDATED, message=null]
+Result[row=4, key=NOVO, action=CREATED, message=null]
+Result[row=5, key=NOVO, action=CREATED, message=null]
+Result[row=6, key=, action=ERROR, message=Preencha "Perfil (código)".]
+Result[row=7, key=RUIM, action=ERROR, message=Linha 7: material NADA não está cadastrado.]
+Result[row=8, key=CARGO, action=ERROR, message=Cargo de código 99 não está cadastrado(a).]
+Result[row=9, key=QTD, action=ERROR, message=Quantidade: número inválido ("abc").]
+# calls
+ppe.profiles()
+ppe.jobTitles()
+ppe.materials(true)
+changeLog.around(POST, /api/ppe/profiles, ProfileSaveDTO[id=50, code=sold, description=SOLDADOR 2, active=false, materials=[ProfileMaterialInputDTO[materialId=1, quantity=1, replacementDays=null], ProfileMaterialInputDTO[materialId=2, quantity=2, replacementDays=30]], jobTitleIds=[40, 41]], work)
+ppe.saveProfile(ProfileSaveDTO[id=50, code=sold, description=SOLDADOR 2, active=false, materials=[ProfileMaterialInputDTO[materialId=1, quantity=1, replacementDays=null], ProfileMaterialInputDTO[materialId=2, quantity=2, replacementDays=30]], jobTitleIds=[40, 41]])
+changeLog.around(POST, /api/ppe/profiles, ProfileSaveDTO[id=null, code=NOVO, description=NOVO PERFIL, active=true, materials=[ProfileMaterialInputDTO[materialId=1, quantity=1, replacementDays=null]], jobTitleIds=[]], work)
+ppe.saveProfile(ProfileSaveDTO[id=null, code=NOVO, description=NOVO PERFIL, active=true, materials=[ProfileMaterialInputDTO[materialId=1, quantity=1, replacementDays=null]], jobTitleIds=[]])

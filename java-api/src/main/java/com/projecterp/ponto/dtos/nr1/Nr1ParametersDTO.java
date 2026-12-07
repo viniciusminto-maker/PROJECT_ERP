@@ -1,0 +1,31 @@
+package com.projecterp.ponto.dtos.nr1;
+
+/** the ruler of the NR-1 index (fixed values of the engine, shown on the screen) */
+public record Nr1ParametersDTO(
+        double ruler,
+        double eyeBase,
+        double eyeClosed,
+        double mouthBase,
+        double mouthPressed,
+        double mouthNeutral,
+        double mouthCurve,
+        double mouthSad,
+        double browGapBase,
+        double browGapFrowned,
+        double browEyeBase,
+        double browEyeRaised,
+        double wrinkleBase,
+        double wrinkleFrowned,
+        double weightSadness,
+        double weightFatigue,
+        double weightStress,
+        double rest,
+        double smileBonus,
+        double baseGain,
+        double stabilityBonus,
+        double stabilityCap,
+        double stabilityDays,
+        double alertDays,
+        int memoryDays,
+        int minReadingsPerDay,
+        double dropAlert) {}

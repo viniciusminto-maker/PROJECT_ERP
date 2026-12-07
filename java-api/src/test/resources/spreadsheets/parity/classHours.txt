@@ -1,0 +1,40 @@
+# columns
+Column[title=Código, field=code, required=true, help=número, example=1]
+Column[title=Descrição, field=description, required=true, help=, example=1ª AULA MANHÃ]
+Column[title=Início, field=start, required=true, help=HH:MM, example=07:00]
+Column[title=Fim, field=end, required=true, help=HH:MM, example=07:50]
+Column[title=Tempo (min), field=minutes, required=true, help=duração da aula em minutos, example=50]
+Column[title=Tolerância atraso (min), field=lateTolerance, required=false, help=, example=5]
+Column[title=Tolerância saída (min), field=earlyLeaveTolerance, required=false, help=, example=5]
+Column[title=Presença mínima (%), field=minimumPresence, required=false, help=0 a 100, example=]
+Column[title=Desconta atraso, field=deductsLateness, required=false, help=Sim ou Não, example=]
+Column[title=Atraso único, field=singleLateness, required=false, help=Sim ou Não, example=]
+Column[title=Prêmio, field=bonus, required=false, help=Sim ou Não, example=]
+Column[title=Fator do prêmio, field=bonusFactor, required=false, help=, example=]
+Column[title=Evento aula dada (código), field=givenEvent, required=true, help=código do evento, example=]
+Column[title=Evento aula não dada (código), field=notGivenEvent, required=true, help=código do evento, example=]
+Column[title=Evento falta (código), field=absenceEvent, required=true, help=código do evento, example=]
+Column[title=Evento prêmio (código), field=bonusEvent, required=false, help=código do evento (se tiver prêmio), example=]
+# export
+1 | 1A AULA | 07:00 | 07:50 | 50 | 5 |  | 75 | Sim | Não |  | 1.50 | 100 | 101 | 102 | 
+# calls
+classHours.list()
+registrationLookups.events()
+# existing
+[1]
+# calls
+classHours.list()
+# import
+Result[row=2, key=1, action=UPDATED, message=null]
+Result[row=3, key=2, action=CREATED, message=null]
+Result[row=4, key=3, action=ERROR, message=Evento aula dada de código 999 não está cadastrado(a).]
+Result[row=5, key=4, action=ERROR, message=Tolerância atraso (min): número inválido ("abc").]
+Result[row=6, key=x5, action=ERROR, message=Código: número inválido ("x5").]
+# calls
+classHours.list()
+registrationLookups.events()
+changeLog.around(PUT, /api/registrations/classHours/6, ClassHourSaveDTO[code=1, description=1A AULA B, start=07:00, end=07:50, minutes=45, lateTolerance=5, earlyLeaveTolerance=null, minimumPresence=75, deductsLateness=true, singleLateness=false, bonus=true, bonusFactor=0.1, givenEventId=21, notGivenEventId=22, absenceEventId=23, bonusEventId=24], work)
+classHours.update(6, ClassHourSaveDTO[code=1, description=1A AULA B, start=07:00, end=07:50, minutes=45, lateTolerance=5, earlyLeaveTolerance=null, minimumPresence=75, deductsLateness=true, singleLateness=false, bonus=true, bonusFactor=0.1, givenEventId=21, notGivenEventId=22, absenceEventId=23, bonusEventId=24])
+changeLog.around(POST, /api/registrations/classHours, ClassHourSaveDTO[code=2, description=NOVA, start=08:00, end=08:50, minutes=50, lateTolerance=null, earlyLeaveTolerance=null, minimumPresence=null, deductsLateness=null, singleLateness=null, bonus=null, bonusFactor=null, givenEventId=21, notGivenEventId=22, absenceEventId=23, bonusEventId=null], work)
+classHours.create(ClassHourSaveDTO[code=2, description=NOVA, start=08:00, end=08:50, minutes=50, lateTolerance=null, earlyLeaveTolerance=null, minimumPresence=null, deductsLateness=null, singleLateness=null, bonus=null, bonusFactor=null, givenEventId=21, notGivenEventId=22, absenceEventId=23, bonusEventId=null])
+classHours.list()

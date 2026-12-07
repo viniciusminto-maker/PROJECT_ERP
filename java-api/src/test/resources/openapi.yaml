@@ -1,0 +1,6624 @@
+# GERADO por java-api (./mvnw compile exec:java@openapi) a partir das rotas registradas. Não edite à mão.
+openapi: 3.1.0
+info:
+  title: PROJECT_ERP API
+  version: 1.0.0
+  description: Ponto eletrônico (REP-P), tratamento, EPI e documentos. Multicliente (uma base por cliente) e multiempresa.
+servers:
+  - url: https://servidor.tailnet-exemplo.ts.net
+    description: público (Tailscale Funnel)
+  - url: https://192.0.2.124:3443
+    description: rede interna (certificado da casa)
+components:
+  securitySchemes:
+    usuario:
+      type: http
+      scheme: bearer
+      description: Sessão de usuário (POST /api/auth/login)
+    aparelho:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: "Device dvc_... (token do QR em Dispositivos)"
+    painel:
+      type: apiKey
+      in: cookie
+      name: projecterp_s
+      description: Sessão do painel (HttpOnly); escrita exige o cabeçalho X-CSRF
+security:
+  - usuario: []
+  - aparelho: []
+  - painel: []
+paths:
+  /api/admin/import/registration:
+    post:
+      operationId: postAdminImportRegistration
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/import/sources:
+    get:
+      operationId: getAdminImportSources
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: server
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/import/{tenant}/defaults:
+    get:
+      operationId: getAdminImportTenantDefaults
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: tenant
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants:
+    get:
+      operationId: getAdminTenants
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postAdminTenants
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "202":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/activations:
+    get:
+      operationId: getAdminTenantsActivations
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/activations/{id}/attachment:
+    get:
+      operationId: getAdminTenantsActivationsIdAttachment
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/cancellations:
+    get:
+      operationId: getAdminTenantsCancellations
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/count:
+    get:
+      operationId: getAdminTenantsCount
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/jobs/{id}:
+    get:
+      operationId: getAdminTenantsJobsId
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/{id}/activate:
+    post:
+      operationId: postAdminTenantsIdActivate
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/{id}/cancel:
+    post:
+      operationId: postAdminTenantsIdCancel
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/admin/tenants/{id}/companies:
+    get:
+      operationId: getAdminTenantsIdCompanies
+      tags: [admin]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ai/audit:
+    get:
+      operationId: getAiAudit
+      tags: [ai]
+      x-roles: [ROLE_AI_AUDIT]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ai/chat:
+    post:
+      operationId: postAiChat
+      tags: [ai]
+      x-roles: [ROLE_AI_USE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ai/status:
+    get:
+      operationId: getAiStatus
+      tags: [ai]
+      x-roles: [ROLE_AI_USE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/cpf:
+    post:
+      operationId: postAppCpf
+      tags: [app-cpf]
+      x-roles: [ROLE_DEVICE, ROLE_USER]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/credential:
+    post:
+      operationId: postAppCredential
+      tags: [app-credential]
+      x-roles: [ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/documents:
+    get:
+      operationId: getAppDocuments
+      tags: [app-documents]
+      x-roles: [ROLE_DEVICE]
+      parameters:
+        - name: personId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/documents/{signatureId}:
+    get:
+      operationId: getAppDocumentsSignatureId
+      tags: [app-documents]
+      x-roles: [ROLE_DEVICE]
+      parameters:
+        - name: signatureId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: personId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/documents/{signatureId}/sign:
+    post:
+      operationId: postAppDocumentsSignatureIdSign
+      tags: [app-documents]
+      x-roles: [ROLE_DEVICE]
+      parameters:
+        - name: signatureId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/faces/authorization:
+    post:
+      operationId: postAppFacesAuthorization
+      tags: [app-faces]
+      x-roles: [ROLE_PERSONS_WRITE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/messages:
+    get:
+      operationId: getAppMessages
+      tags: [app-messages]
+      x-roles: [ROLE_DEVICE, ROLE_USER]
+      parameters:
+        - name: personId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/messages/{id}/read:
+    post:
+      operationId: postAppMessagesIdRead
+      tags: [app-messages]
+      x-roles: [ROLE_DEVICE, ROLE_USER]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/persons/list:
+    post:
+      operationId: postAppPersonsList
+      tags: [app-persons]
+      x-roles: [ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/persons/manager:
+    post:
+      operationId: postAppPersonsManager
+      tags: [app-persons]
+      x-roles: [ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/persons/photo:
+    post:
+      operationId: postAppPersonsPhoto
+      tags: [app-persons]
+      x-roles: [ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe:
+    get:
+      operationId: getAppPpe
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: personId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/ca/{caNumber}:
+    get:
+      operationId: getAppPpeManagerCaCaNumber
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: caNumber
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/employees:
+    get:
+      operationId: getAppPpeManagerEmployees
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/employees/{personId}:
+    get:
+      operationId: getAppPpeManagerEmployeesPersonId
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/inventory:
+    get:
+      operationId: getAppPpeManagerInventory
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: warehouse
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postAppPpeManagerInventory
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/inventory/{id}/term:
+    get:
+      operationId: getAppPpeManagerInventoryIdTerm
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/materials:
+    get:
+      operationId: getAppPpeManagerMaterials
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postAppPpeManagerMaterials
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/materials/{id}:
+    put:
+      operationId: putAppPpeManagerMaterialsId
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/materials/{id}/photo:
+    post:
+      operationId: postAppPpeManagerMaterialsIdPhoto
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/movements:
+    get:
+      operationId: getAppPpeManagerMovements
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postAppPpeManagerMovements
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/movements/{id}:
+    get:
+      operationId: getAppPpeManagerMovementsId
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/movements/{id}/cancel:
+    post:
+      operationId: postAppPpeManagerMovementsIdCancel
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/movements/{id}/complete:
+    post:
+      operationId: postAppPpeManagerMovementsIdComplete
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/movements/{id}/term:
+    get:
+      operationId: getAppPpeManagerMovementsIdTerm
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/offline:
+    get:
+      operationId: getAppPpeManagerOffline
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/panel:
+    get:
+      operationId: getAppPpeManagerPanel
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/pending:
+    get:
+      operationId: getAppPpeManagerPending
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/manager/support:
+    get:
+      operationId: getAppPpeManagerSupport
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: managerId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/photo/{id}:
+    get:
+      operationId: getAppPpePhotoId
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/request:
+    post:
+      operationId: postAppPpeRequest
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/ppe/term/{id}:
+    get:
+      operationId: getAppPpeTermId
+      tags: [app-ppe]
+      x-roles: [ROLE_PPE_APP, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: personId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/receipt:
+    get:
+      operationId: getAppReceipt
+      tags: [app-receipt]
+      x-roles: [ROLE_CLOCKING_READ, ROLE_DEVICE]
+      parameters:
+        - name: employeeId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: nsr
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: serial
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: hash
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/solicitations:
+    get:
+      operationId: getAppSolicitations
+      tags: [app-solicitations]
+      x-roles: [ROLE_SOLICITATIONS_READ, ROLE_DEVICE]
+      parameters:
+        - name: employeeId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postAppSolicitations
+      tags: [app-solicitations]
+      x-roles: [ROLE_SOLICITATIONS_WRITE, ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/solicitations/{id}/cancel:
+    post:
+      operationId: postAppSolicitationsIdCancel
+      tags: [app-solicitations]
+      x-roles: [ROLE_SOLICITATIONS_WRITE, ROLE_DEVICE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/timeCalculation:
+    get:
+      operationId: getAppTimeCalculation
+      tags: [app-timeCalculation]
+      x-roles: [ROLE_TIMESHEET_READ, ROLE_DEVICE]
+      parameters:
+        - name: employeeId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: index
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/timeCalculation/pdf:
+    get:
+      operationId: getAppTimeCalculationPdf
+      tags: [app-timeCalculation]
+      x-roles: [ROLE_TIMESHEET_READ, ROLE_DEVICE]
+      parameters:
+        - name: employeeId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: index
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/app/warehouse/credential:
+    post:
+      operationId: postAppWarehouseCredential
+      tags: [app-warehouse]
+      x-roles: [ROLE_WAREHOUSE_CREDENTIAL_ISSUE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/auth/changePassword:
+    post:
+      operationId: postAuthChangePassword
+      tags: [auth]
+      x-roles: [ROLE_USER, ROLE_AUTH_PASSWORD_PENDING]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/auth/login:
+    post:
+      operationId: postAuthLogin
+      tags: [auth]
+      x-roles: [ROLE_ANONYMOUS]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+  /api/auth/logout:
+    post:
+      operationId: postAuthLogout
+      tags: [auth]
+      x-roles: [ROLE_ANONYMOUS]
+      security: []
+      responses:
+        "200":
+          description: ok
+  /api/auth/me:
+    get:
+      operationId: getAuthMe
+      tags: [auth]
+      x-roles: [ROLE_USER, ROLE_DEVICE, ROLE_AUTH_MFA_PENDING, ROLE_AUTH_PASSWORD_PENDING]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/auth/mfa:
+    get:
+      operationId: getAuthMfa
+      tags: [auth]
+      x-roles: [ROLE_USER, ROLE_AUTH_MFA_PENDING, ROLE_AUTH_PASSWORD_PENDING]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/auth/mfa/activate:
+    post:
+      operationId: postAuthMfaActivate
+      tags: [auth]
+      x-roles: [ROLE_USER, ROLE_AUTH_MFA_PENDING, ROLE_AUTH_PASSWORD_PENDING]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/auth/mfa/disable:
+    post:
+      operationId: postAuthMfaDisable
+      tags: [auth]
+      x-roles: [ROLE_USER]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/auth/mfa/start:
+    post:
+      operationId: postAuthMfaStart
+      tags: [auth]
+      x-roles: [ROLE_USER, ROLE_AUTH_MFA_PENDING, ROLE_AUTH_PASSWORD_PENDING]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/auth/refresh:
+    post:
+      operationId: postAuthRefresh
+      tags: [auth]
+      x-roles: [ROLE_ANONYMOUS]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+  /api/auth/switchTenant:
+    post:
+      operationId: postAuthSwitchTenant
+      tags: [auth]
+      x-roles: [ROLE_MASTER]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/clocking/day:
+    get:
+      operationId: getClockingDay
+      tags: [clocking]
+      x-roles: [ROLE_CLOCKING_READ, ROLE_DEVICE]
+      parameters:
+        - name: employeeId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/clocking/days:
+    get:
+      operationId: getClockingDays
+      tags: [clocking]
+      x-roles: [ROLE_CLOCKING_READ, ROLE_DEVICE]
+      parameters:
+        - name: employeeId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/clocking/period:
+    get:
+      operationId: getClockingPeriod
+      tags: [clocking]
+      x-roles: [ROLE_CLOCKING_READ, ROLE_DEVICE]
+      parameters:
+        - name: employeeId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: start
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: end
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/clocking/recognize:
+    post:
+      operationId: postClockingRecognize
+      tags: [clocking]
+      x-roles: [ROLE_CLOCKING_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/clocking/register:
+    post:
+      operationId: postClockingRegister
+      tags: [clocking]
+      x-roles: [ROLE_CLOCKING_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/auto:
+    post:
+      operationId: postClosureAuto
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/close:
+    post:
+      operationId: postClosureClose
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/companies:
+    get:
+      operationId: getClosureCompanies
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/employees:
+    get:
+      operationId: getClosureEmployees
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/history:
+    get:
+      operationId: getClosureHistory
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_READ]
+      parameters:
+        - name: companyId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/hourBank:
+    get:
+      operationId: getClosureHourBank
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_READ]
+      parameters:
+        - name: companyId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: start
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: end
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/job/{id}:
+    get:
+      operationId: getClosureJobId
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/open:
+    post:
+      operationId: postClosureOpen
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/period:
+    post:
+      operationId: postClosurePeriod
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/reopen:
+    post:
+      operationId: postClosureReopen
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/revert:
+    post:
+      operationId: postClosureRevert
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/settle:
+    post:
+      operationId: postClosureSettle
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/closure/undoSettlement:
+    post:
+      operationId: postClosureUndoSettlement
+      tags: [closure]
+      x-roles: [ROLE_CLOSURE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/dashboard/data:
+    get:
+      operationId: getDashboardData
+      tags: [dashboard]
+      x-roles: [ROLE_DASHBOARD_READ]
+      parameters:
+        - name: startDate
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/devices:
+    get:
+      operationId: getDevices
+      tags: [devices]
+      x-roles: [ROLE_DEVICES_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postDevices
+      tags: [devices]
+      x-roles: [ROLE_USERS_MANAGE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/devices/{id}:
+    delete:
+      operationId: deleteDevicesId
+      tags: [devices]
+      x-roles: [ROLE_USERS_MANAGE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/devices/{id}/qr:
+    post:
+      operationId: postDevicesIdQr
+      tags: [devices]
+      x-roles: [ROLE_USERS_MANAGE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/devices/{id}/reactivate:
+    post:
+      operationId: postDevicesIdReactivate
+      tags: [devices]
+      x-roles: [ROLE_USERS_MANAGE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents:
+    get:
+      operationId: getDocuments
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postDocuments
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/batch:
+    post:
+      operationId: postDocumentsBatch
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/convert:
+    post:
+      operationId: postDocumentsConvert
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/filters:
+    get:
+      operationId: getDocumentsFilters
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/panel:
+    get:
+      operationId: getDocumentsPanel
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/persons:
+    get:
+      operationId: getDocumentsPersons
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/search:
+    get:
+      operationId: getDocumentsSearch
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      parameters:
+        - name: person
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: jobTitleId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: document
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: source
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/signatures/{signatureId}/{item}:
+    get:
+      operationId: getDocumentsSignaturesSignatureIdItem
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      parameters:
+        - name: signatureId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: item
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: download
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/{id}:
+    delete:
+      operationId: deleteDocumentsId
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getDocumentsId
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/{id}/delete:
+    post:
+      operationId: postDocumentsIdDelete
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/documents/{id}/original:
+    get:
+      operationId: getDocumentsIdOriginal
+      tags: [documents]
+      x-roles: [ROLE_DOCUMENTS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/fiscal/aej:
+    post:
+      operationId: postFiscalAej
+      tags: [fiscal]
+      x-roles: [ROLE_FISCAL_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/fiscal/afd:
+    post:
+      operationId: postFiscalAfd
+      tags: [fiscal]
+      x-roles: [ROLE_FISCAL_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/fiscal/certificate:
+    get:
+      operationId: getFiscalCertificate
+      tags: [fiscal]
+      x-roles: [ROLE_FISCAL_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/fiscal/config:
+    get:
+      operationId: getFiscalConfig
+      tags: [fiscal]
+      x-roles: [ROLE_FISCAL_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postFiscalConfig
+      tags: [fiscal]
+      x-roles: [ROLE_FISCAL_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/fiscal/reps:
+    get:
+      operationId: getFiscalReps
+      tags: [fiscal]
+      x-roles: [ROLE_FISCAL_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/health:
+    get:
+      operationId: getHealth
+      tags: [health]
+      x-roles: [ROLE_ANONYMOUS]
+      security: []
+      responses:
+        "200":
+          description: ok
+  /api/justifications:
+    get:
+      operationId: getJustifications
+      tags: [justifications]
+      x-roles: [ROLE_PERSONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/justifications/{type}:
+    get:
+      operationId: getJustificationsType
+      tags: [justifications]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postJustificationsType
+      tags: [justifications]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/justifications/{type}/{id}:
+    delete:
+      operationId: deleteJustificationsTypeId
+      tags: [justifications]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putJustificationsTypeId
+      tags: [justifications]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/locations/employees:
+    get:
+      operationId: getLocationsEmployees
+      tags: [locations]
+      x-roles: [ROLE_LOCATIONS_READ]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: until
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: outside
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/locations/filters:
+    get:
+      operationId: getLocationsFilters
+      tags: [locations]
+      x-roles: [ROLE_LOCATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/locations/inconsistencies.csv:
+    get:
+      operationId: getLocationsInconsistenciesCsv
+      tags: [locations]
+      x-roles: [ROLE_LOCATIONS_READ]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: until
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/locations/person/{personId}:
+    get:
+      operationId: getLocationsPersonPersonId
+      tags: [locations]
+      x-roles: [ROLE_LOCATIONS_READ]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: until
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/log:
+    get:
+      operationId: getLog
+      tags: [log]
+      x-roles: [ROLE_LOG_READ]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: module
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: action
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: user
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: personId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/log/csv:
+    get:
+      operationId: getLogCsv
+      tags: [log]
+      x-roles: [ROLE_LOG_READ]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: module
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: action
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: user
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: personId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/log/system:
+    get:
+      operationId: getLogSystem
+      tags: [log]
+      x-roles: [ROLE_LOG_READ]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: table
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: observation
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: login
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: ip
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: user
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: id
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/log/system/csv:
+    get:
+      operationId: getLogSystemCsv
+      tags: [log]
+      x-roles: [ROLE_LOG_READ]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: table
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: observation
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: login
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: ip
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: user
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: id
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/lookups:
+    get:
+      operationId: getLookups
+      tags: [lookups]
+      x-roles: [ROLE_PERSONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/lookups/{type}:
+    post:
+      operationId: postLookupsType
+      tags: [lookups]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/companies:
+    get:
+      operationId: getNr1Companies
+      tags: [nr1]
+      x-roles: [ROLE_NR1_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/companies/{id}:
+    put:
+      operationId: putNr1CompaniesId
+      tags: [nr1]
+      x-roles: [ROLE_NR1_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/data:
+    get:
+      operationId: getNr1Data
+      tags: [nr1]
+      x-roles: [ROLE_NR1_READ]
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: window
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: hours
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: jobTitleId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: personId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/keys:
+    get:
+      operationId: getNr1Keys
+      tags: [nr1]
+      x-roles: [ROLE_NR1_MANAGE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/keys/{tenant}/{company}:
+    put:
+      operationId: putNr1KeysTenantCompany
+      tags: [nr1]
+      x-roles: [ROLE_NR1_MANAGE]
+      parameters:
+        - name: tenant
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: company
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/person:
+    get:
+      operationId: getNr1Person
+      tags: [nr1]
+      x-roles: [ROLE_NR1_READ]
+      parameters:
+        - name: personId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: window
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: hours
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/reading:
+    post:
+      operationId: postNr1Reading
+      tags: [nr1]
+      x-roles: [ROLE_NR1_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/nr1/term:
+    get:
+      operationId: getNr1Term
+      tags: [nr1]
+      x-roles: [ROLE_NR1_MANAGE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons:
+    get:
+      operationId: getPersons
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: pageSize
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: face
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: dir
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPersons
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/cpfLinks:
+    get:
+      operationId: getPersonsCpfLinks
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: cpf
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: personId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/messages/{id}:
+    delete:
+      operationId: deletePersonsMessagesId
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/search:
+    get:
+      operationId: getPersonsSearch
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: badge
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: cpf
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/suggestions:
+    get:
+      operationId: getPersonsSuggestions
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{id}:
+    get:
+      operationId: getPersonsId
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putPersonsId
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{id}/face:
+    delete:
+      operationId: deletePersonsIdFace
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPersonsIdFace
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{id}/image:
+    get:
+      operationId: getPersonsIdImage
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: format
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: w
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{id}/peopleManager:
+    get:
+      operationId: getPersonsIdPeopleManager
+      tags: [persons]
+      x-roles: [ROLE_PEOPLE_MANAGER_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putPersonsIdPeopleManager
+      tags: [persons]
+      x-roles: [ROLE_PEOPLE_MANAGER_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{personId}/classes:
+    delete:
+      operationId: deletePersonsPersonIdClasses
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: until
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: classHourId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getPersonsPersonIdClasses
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: until
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPersonsPersonIdClasses
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{personId}/geofence:
+    delete:
+      operationId: deletePersonsPersonIdGeofence
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getPersonsPersonIdGeofence
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPersonsPersonIdGeofence
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{personId}/messages:
+    get:
+      operationId: getPersonsPersonIdMessages
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPersonsPersonIdMessages
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{personId}/situations:
+    get:
+      operationId: getPersonsPersonIdSituations
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPersonsPersonIdSituations
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{personId}/situations/{id}:
+    delete:
+      operationId: deletePersonsPersonIdSituationsId
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putPersonsPersonIdSituationsId
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{personId}/workday:
+    get:
+      operationId: getPersonsPersonIdWorkday
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_READ]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPersonsPersonIdWorkday
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putPersonsPersonIdWorkday
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/persons/{personId}/workday/{id}:
+    delete:
+      operationId: deletePersonsPersonIdWorkdayId
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: confirm
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putPersonsPersonIdWorkdayId
+      tags: [persons]
+      x-roles: [ROLE_PERSONS_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/ca/{caNumber}:
+    get:
+      operationId: getPpeCaCaNumber
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      parameters:
+        - name: caNumber
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/caRegistry/status:
+    get:
+      operationId: getPpeCaRegistryStatus
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/employees:
+    get:
+      operationId: getPpeEmployees
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/employees/{personId}:
+    get:
+      operationId: getPpeEmployeesPersonId
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/inventory:
+    get:
+      operationId: getPpeInventory
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: warehouse
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPpeInventory
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE, ROLE_WAREHOUSE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/inventory/{id}/term:
+    get:
+      operationId: getPpeInventoryIdTerm
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/jobTitles:
+    get:
+      operationId: getPpeJobTitles
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/managers:
+    get:
+      operationId: getPpeManagers
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/managers/{personId}:
+    get:
+      operationId: getPpeManagersPersonId
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPpeManagersPersonId
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE]
+      parameters:
+        - name: personId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/materials:
+    get:
+      operationId: getPpeMaterials
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: all
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPpeMaterials
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE, ROLE_WAREHOUSE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/materials/{id}:
+    get:
+      operationId: getPpeMaterialsId
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putPpeMaterialsId
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/materials/{id}/photo:
+    get:
+      operationId: getPpeMaterialsIdPhoto
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPpeMaterialsIdPhoto
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE, ROLE_WAREHOUSE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/movements:
+    get:
+      operationId: getPpeMovements
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPpeMovements
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE, ROLE_WAREHOUSE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/movements/terms:
+    post:
+      operationId: postPpeMovementsTerms
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/movements/{id}:
+    get:
+      operationId: getPpeMovementsId
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/movements/{id}/cancel:
+    post:
+      operationId: postPpeMovementsIdCancel
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE, ROLE_WAREHOUSE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/movements/{id}/complete:
+    post:
+      operationId: postPpeMovementsIdComplete
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE, ROLE_WAREHOUSE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/movements/{id}/term:
+    get:
+      operationId: getPpeMovementsIdTerm
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/offline:
+    get:
+      operationId: getPpeOffline
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/panel:
+    get:
+      operationId: getPpePanel
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/params:
+    post:
+      operationId: postPpeParams
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/profiles:
+    get:
+      operationId: getPpeProfiles
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postPpeProfiles
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/report/{type}:
+    get:
+      operationId: getPpeReportType
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: format
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: warehouse
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: warehouses
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: movementType
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/stock:
+    get:
+      operationId: getPpeStock
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ]
+      parameters:
+        - name: warehouse
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/stock/entry:
+    post:
+      operationId: postPpeStockEntry
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/support:
+    get:
+      operationId: getPpeSupport
+      tags: [ppe]
+      x-roles: [ROLE_PPE_READ, ROLE_WAREHOUSE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/ppe/warehouse:
+    post:
+      operationId: postPpeWarehouse
+      tags: [ppe]
+      x-roles: [ROLE_PPE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/calendars:
+    get:
+      operationId: getRegistrationsCalendars
+      tags: [registrations]
+      x-roles: [ROLE_CALENDARS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsCalendars
+      tags: [registrations]
+      x-roles: [ROLE_CALENDARS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/calendars/cities:
+    get:
+      operationId: getRegistrationsCalendarsCities
+      tags: [registrations]
+      x-roles: [ROLE_CALENDARS_READ]
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/calendars/suggestions:
+    get:
+      operationId: getRegistrationsCalendarsSuggestions
+      tags: [registrations]
+      x-roles: [ROLE_CALENDARS_READ]
+      parameters:
+        - name: cityId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: carnival
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/calendars/{id}:
+    get:
+      operationId: getRegistrationsCalendarsId
+      tags: [registrations]
+      x-roles: [ROLE_CALENDARS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsCalendarsId
+      tags: [registrations]
+      x-roles: [ROLE_CALENDARS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/cities:
+    get:
+      operationId: getRegistrationsCities
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/classHours:
+    get:
+      operationId: getRegistrationsClassHours
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsClassHours
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/classHours/persons:
+    get:
+      operationId: getRegistrationsClassHoursPersons
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/classHours/{id}:
+    delete:
+      operationId: deleteRegistrationsClassHoursId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsClassHoursId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/classHours/{id}/teachers:
+    get:
+      operationId: getRegistrationsClassHoursIdTeachers
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/companies:
+    get:
+      operationId: getRegistrationsCompanies
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsCompanies
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/companies/{id}:
+    delete:
+      operationId: deleteRegistrationsCompaniesId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getRegistrationsCompaniesId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsCompaniesId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/companies/{id}/logo:
+    get:
+      operationId: getRegistrationsCompaniesIdLogo
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/eventRegistrations:
+    get:
+      operationId: getRegistrationsEventRegistrations
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsEventRegistrations
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/eventRegistrations/{id}:
+    delete:
+      operationId: deleteRegistrationsEventRegistrationsId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getRegistrationsEventRegistrationsId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsEventRegistrationsId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/events:
+    get:
+      operationId: getRegistrationsEvents
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/overtimeTables:
+    get:
+      operationId: getRegistrationsOvertimeTables
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/overtimeTables/{id}:
+    get:
+      operationId: getRegistrationsOvertimeTablesId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/parameters:
+    get:
+      operationId: getRegistrationsParameters
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsParameters
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/parameters/simple:
+    post:
+      operationId: postRegistrationsParametersSimple
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/parameters/{id}:
+    delete:
+      operationId: deleteRegistrationsParametersId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getRegistrationsParametersId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsParametersId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/parameters/{id}/simple:
+    get:
+      operationId: getRegistrationsParametersIdSimple
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsParametersIdSimple
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/rosters:
+    get:
+      operationId: getRegistrationsRosters
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsRosters
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/rosters/{id}:
+    delete:
+      operationId: deleteRegistrationsRostersId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getRegistrationsRostersId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsRostersId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/schedules:
+    get:
+      operationId: getRegistrationsSchedules
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsSchedules
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/schedules/{id}:
+    delete:
+      operationId: deleteRegistrationsSchedulesId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getRegistrationsSchedulesId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putRegistrationsSchedulesId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/summaries:
+    get:
+      operationId: getRegistrationsSummaries
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsSummaries
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/tolerances/{type}:
+    get:
+      operationId: getRegistrationsTolerancesType
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRegistrationsTolerancesType
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_WRITE]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/registrations/usedBy/{type}/{id}:
+    get:
+      operationId: getRegistrationsUsedByTypeId
+      tags: [registrations]
+      x-roles: [ROLE_REGISTRATIONS_READ]
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/reports/closure:
+    post:
+      operationId: postReportsClosure
+      tags: [reports]
+      x-roles: [ROLE_REPORTS_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/reports/filters:
+    get:
+      operationId: getReportsFilters
+      tags: [reports]
+      x-roles: [ROLE_REPORTS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/reports/hourBank:
+    post:
+      operationId: postReportsHourBank
+      tags: [reports]
+      x-roles: [ROLE_REPORTS_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/reports/occurrences:
+    post:
+      operationId: postReportsOccurrences
+      tags: [reports]
+      x-roles: [ROLE_REPORTS_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/reports/timeCard:
+    post:
+      operationId: postReportsTimeCard
+      tags: [reports]
+      x-roles: [ROLE_REPORTS_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/reports/totals:
+    post:
+      operationId: postReportsTotals
+      tags: [reports]
+      x-roles: [ROLE_REPORTS_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/afd/import:
+    post:
+      operationId: postRoutinesAfdImport
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/allowanceSchedules:
+    get:
+      operationId: getRoutinesAllowanceSchedules
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRoutinesAllowanceSchedules
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/allowanceSchedules/{id}:
+    delete:
+      operationId: deleteRoutinesAllowanceSchedulesId
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    get:
+      operationId: getRoutinesAllowanceSchedulesId
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/cleanup:
+    post:
+      operationId: postRoutinesCleanup
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/daily:
+    get:
+      operationId: getRoutinesDaily
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_READ]
+      parameters:
+        - name: day
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/job/{id}:
+    get:
+      operationId: getRoutinesJobId
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/apply:
+    post:
+      operationId: postRoutinesMaintenanceApply
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/batches:
+    get:
+      operationId: getRoutinesMaintenanceBatches
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postRoutinesMaintenanceBatches
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/batches/{id}:
+    delete:
+      operationId: deleteRoutinesMaintenanceBatchesId
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/history:
+    get:
+      operationId: getRoutinesMaintenanceHistory
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/history/{sequence}:
+    get:
+      operationId: getRoutinesMaintenanceHistorySequence
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_READ]
+      parameters:
+        - name: sequence
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/options:
+    get:
+      operationId: getRoutinesMaintenanceOptions
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/persons:
+    get:
+      operationId: getRoutinesMaintenancePersons
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_READ]
+      parameters:
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: jobTitleId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: costCenterId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: scheduleId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: rosterId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: parameterId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: batchId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/maintenance/undo/{sequence}:
+    post:
+      operationId: postRoutinesMaintenanceUndoSequence
+      tags: [routines]
+      x-roles: [ROLE_MAINTENANCE_WRITE]
+      parameters:
+        - name: sequence
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/payroll:
+    post:
+      operationId: postRoutinesPayroll
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/persons:
+    get:
+      operationId: getRoutinesPersons
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_READ]
+      parameters:
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: calendarId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/routines/recalculate:
+    post:
+      operationId: postRoutinesRecalculate
+      tags: [routines]
+      x-roles: [ROLE_ROUTINES_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/solicitations:
+    get:
+      operationId: getSolicitations
+      tags: [solicitations]
+      x-roles: [ROLE_SOLICITATIONS_READ]
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/solicitations/pending-count:
+    get:
+      operationId: getSolicitationsPendingCount
+      tags: [solicitations]
+      x-roles: [ROLE_SOLICITATIONS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/solicitations/{id}/approve:
+    post:
+      operationId: postSolicitationsIdApprove
+      tags: [solicitations]
+      x-roles: [ROLE_SOLICITATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/solicitations/{id}/photo:
+    get:
+      operationId: getSolicitationsIdPhoto
+      tags: [solicitations]
+      x-roles: [ROLE_SOLICITATIONS_READ]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/solicitations/{id}/reject:
+    post:
+      operationId: postSolicitationsIdReject
+      tags: [solicitations]
+      x-roles: [ROLE_SOLICITATIONS_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/spreadsheets:
+    get:
+      operationId: getSpreadsheets
+      tags: [spreadsheets]
+      x-roles: [ROLE_SPREADSHEETS_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/spreadsheets/{key}/import:
+    post:
+      operationId: postSpreadsheetsKeyImport
+      tags: [spreadsheets]
+      x-roles: [ROLE_SPREADSHEETS_WRITE]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/spreadsheets/{key}/{type}:
+    get:
+      operationId: getSpreadsheetsKeyType
+      tags: [spreadsheets]
+      x-roles: [ROLE_SPREADSHEETS_READ]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/sync/admins:
+    get:
+      operationId: getSyncAdmins
+      tags: [sync]
+      x-roles: [ROLE_DEVICE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/sync/faces:
+    get:
+      operationId: getSyncFaces
+      tags: [sync]
+      x-roles: [ROLE_CLOCKING_READ, ROLE_DEVICE]
+      parameters:
+        - name: since
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postSyncFaces
+      tags: [sync]
+      x-roles: [ROLE_CLOCKING_READ, ROLE_DEVICE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/sync/faces/registration:
+    post:
+      operationId: postSyncFacesRegistration
+      tags: [sync]
+      x-roles: [ROLE_DEVICE, ROLE_USER]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/sync/faces/remove:
+    post:
+      operationId: postSyncFacesRemove
+      tags: [sync]
+      x-roles: [ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/sync/faces/sample:
+    post:
+      operationId: postSyncFacesSample
+      tags: [sync]
+      x-roles: [ROLE_CLOCKING_WRITE, ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/sync/punches:
+    post:
+      operationId: postSyncPunches
+      tags: [sync]
+      x-roles: [ROLE_CLOCKING_WRITE, ROLE_DEVICE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/allowance:
+    post:
+      operationId: postTimesheetAllowance
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/calculate:
+    post:
+      operationId: postTimesheetCalculate
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/collective/pending:
+    post:
+      operationId: postTimesheetCollectivePending
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_READ]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/days/{field}:
+    post:
+      operationId: postTimesheetDaysField
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      parameters:
+        - name: field
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/employees:
+    get:
+      operationId: getTimesheetEmployees
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_READ]
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: companyId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: dismissed
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/grid:
+    get:
+      operationId: getTimesheetGrid
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_READ]
+      parameters:
+        - name: employeeId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: start
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: end
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: showDisregarded
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/onCall:
+    get:
+      operationId: getTimesheetOnCall
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_READ]
+      parameters:
+        - name: employeeId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: start
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: end
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postTimesheetOnCall
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/onCall/delete:
+    post:
+      operationId: postTimesheetOnCallDelete
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/options:
+    get:
+      operationId: getTimesheetOptions
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_READ]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/posting:
+    post:
+      operationId: postTimesheetPosting
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/punches:
+    post:
+      operationId: postTimesheetPunches
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/punches/batch:
+    post:
+      operationId: postTimesheetPunchesBatch
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/punches/{id}/{action}:
+    post:
+      operationId: postTimesheetPunchesIdAction
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: action
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/restore:
+    post:
+      operationId: postTimesheetRestore
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/suggestions:
+    get:
+      operationId: getTimesheetSuggestions
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_READ]
+      parameters:
+        - name: employeeId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: start
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: end
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: simulate
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/timesheet/suggestions/approve:
+    post:
+      operationId: postTimesheetSuggestionsApprove
+      tags: [timesheet]
+      x-roles: [ROLE_TIMESHEET_WRITE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/users:
+    get:
+      operationId: getUsers
+      tags: [users]
+      x-roles: [ROLE_USERS_MANAGE]
+      responses:
+        "200":
+          description: ok
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    post:
+      operationId: postUsers
+      tags: [users]
+      x-roles: [ROLE_USERS_MANAGE]
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "201":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/users/{id}:
+    delete:
+      operationId: deleteUsersId
+      tags: [users]
+      x-roles: [ROLE_USERS_MANAGE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+    put:
+      operationId: putUsersId
+      tags: [users]
+      x-roles: [ROLE_USERS_MANAGE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/users/{id}/disableMfa:
+    post:
+      operationId: postUsersIdDisableMfa
+      tags: [users]
+      x-roles: [ROLE_MASTER]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/users/{id}/newPassword:
+    post:
+      operationId: postUsersIdNewPassword
+      tags: [users]
+      x-roles: [ROLE_USERS_MANAGE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json: {}
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/users/{id}/reactivate:
+    post:
+      operationId: postUsersIdReactivate
+      tags: [users]
+      x-roles: [ROLE_USERS_MANAGE]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: ok
+        "400":
+          description: campos inválidos
+        "401":
+          description: sem sessão
+        "403":
+          description: sem permissão (papel, empresa, aparelho ou CSRF)
+  /api/version:
+    get:
+      operationId: getVersion
+      tags: [version]
+      x-roles: [ROLE_ANONYMOUS]
+      security: []
+      responses:
+        "200":
+          description: ok

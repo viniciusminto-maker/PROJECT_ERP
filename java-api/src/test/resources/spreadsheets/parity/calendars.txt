@@ -1,0 +1,36 @@
+# columns
+Column[title=Calendário, field=calendar, required=true, help=nome do calendário, example=MONTE ALTO - SP]
+Column[title=Data, field=date, required=false, help=dd/mm/aaaa, example=25/12/<year>]
+Column[title=Feriado, field=description, required=false, help=nome do feriado (até 21 letras), example=NATAL]
+Column[title=Repete todo ano, field=repeatsYearly, required=false, help=Sim ou Não, example=Sim]
+Column[title=Municipal, field=municipal, required=false, help=Sim ou Não (feriado da cidade), example=Não]
+# export
+MONTE ALTO | 25/12/<year> | NATAL | Sim | 
+MONTE ALTO | 18/04/2031 | SEXTA SANTA | Não | 
+VAZIO |  |  |  | 
+# calls
+calendars.list()
+calendars.getById(1)
+calendars.getById(2)
+# existing
+[monte alto, vazio]
+# calls
+calendars.list()
+# import
+Result[row=2, key=monte alto, action=UPDATED, message=null]
+Result[row=3, key=monte alto, action=UPDATED, message=null]
+Result[row=4, key=NOVO, action=CREATED, message=null]
+Result[row=5, key=VAZIO, action=UPDATED, message=null]
+Result[row=6, key=, action=ERROR, message=Preencha "Calendário".]
+Result[row=7, key=RUIM, action=ERROR, message=Linha 7: preencha a data e o nome do feriado.]
+Result[row=8, key=RUIM, action=ERROR, message=Linha 7: preencha a data e o nome do feriado.]
+Result[row=9, key=OUTRO, action=ERROR, message=Data: data inválida ("x"), use dd/mm/aaaa.]
+Result[row=10, key=TALVEZ, action=ERROR, message=Use Sim ou Não (veio "talvez").]
+# calls
+calendars.list()
+changeLog.around(PUT, /api/registrations/calendars/1, CalendarSaveDTO[description=MONTE ALTO, holidays=[HolidayInputDTO[date=2031-12-25, description=NATAL, repeatsYearly=true, municipal=false], HolidayInputDTO[date=2031-01-20, description=SAO SEBASTIAO, repeatsYearly=false, municipal=true]], cityId=null], work)
+calendars.update(1, CalendarSaveDTO[description=MONTE ALTO, holidays=[HolidayInputDTO[date=2031-12-25, description=NATAL, repeatsYearly=true, municipal=false], HolidayInputDTO[date=2031-01-20, description=SAO SEBASTIAO, repeatsYearly=false, municipal=true]], cityId=null], who)
+changeLog.around(POST, /api/registrations/calendars, CalendarSaveDTO[description=NOVO, holidays=[HolidayInputDTO[date=2031-01-01, description=ANO NOVO, repeatsYearly=false, municipal=false]], cityId=null], work)
+calendars.create(CalendarSaveDTO[description=NOVO, holidays=[HolidayInputDTO[date=2031-01-01, description=ANO NOVO, repeatsYearly=false, municipal=false]], cityId=null], who)
+changeLog.around(PUT, /api/registrations/calendars/2, CalendarSaveDTO[description=VAZIO, holidays=[], cityId=null], work)
+calendars.update(2, CalendarSaveDTO[description=VAZIO, holidays=[], cityId=null], who)

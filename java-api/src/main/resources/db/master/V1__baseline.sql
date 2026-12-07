@@ -1,0 +1,3 @@
+-- Ponto de partida do master: a estrutura de 29/10/2026 já existe (Tarefas.garantirTabelas).
+-- Banco já em uso entra como baseline nesta versão; mudanças novas vão em V2__..., V3__...
+SELECT 1;

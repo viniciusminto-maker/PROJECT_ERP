@@ -1,0 +1,34 @@
+# columns
+Column[title=Crachá, field=badge, required=true, help=da pessoa, example=1001]
+Column[title=Nome do local, field=name, required=true, help=, example=MATRIZ]
+Column[title=Latitude, field=lat, required=true, help=ex.: -21,2611, example=-21,2611]
+Column[title=Longitude, field=lng, required=true, help=ex.: -48,4964, example=-48,4964]
+Column[title=Raio (m), field=radius, required=true, help=metros, example=200]
+Column[title=Ativo, field=active, required=false, help=Sim ou Não (vazio = Sim), example=Sim]
+# export
+1001 | MATRIZ | -21.2611 | -48.4964 | 200 | Sim
+1001 | FILIAL | -21 | -48 |  | 
+# calls
+persons.list(ListQuery[page=1, pageSize=200, q=null, status=all, face=null, sort=null, dir=asc], who)
+locations.geofence(10, who)
+# existing
+[]
+# calls
+# import
+Result[row=2, key=1001 · matriz, action=UPDATED, message=null]
+Result[row=3, key=1001 · NOVA, action=CREATED, message=null]
+Result[row=4, key=9999 · X, action=ERROR, message=Crachá 9999 não está cadastrado.]
+Result[row=5, key=1001 · X, action=ERROR, message=Latitude: número inválido ("abc").]
+Result[row=6, key=1001 · X, action=ERROR, message=Preencha "Latitude".]
+Result[row=7, key=1001 · Y, action=CREATED, message=null]
+# calls
+persons.list(ListQuery[page=1, pageSize=200, q=null, status=all, face=null, sort=null, dir=asc], who)
+locations.geofence(10, who)
+changeLog.around(POST, /api/persons/10/geofence, FenceSaveDTO[id=31, lat=-21.5, lng=-48.25, radius=150.0, name=matriz, active=false], work)
+locations.saveFence(10, FenceSaveDTO[id=31, lat=-21.5, lng=-48.25, radius=150.0, name=matriz, active=false], who)
+locations.geofence(10, who)
+changeLog.around(POST, /api/persons/10/geofence, FenceSaveDTO[id=null, lat=-21.1, lng=-48.1, radius=100.5, name=NOVA, active=true], work)
+locations.saveFence(10, FenceSaveDTO[id=null, lat=-21.1, lng=-48.1, radius=100.5, name=NOVA, active=true], who)
+locations.geofence(10, who)
+changeLog.around(POST, /api/persons/10/geofence, FenceSaveDTO[id=null, lat=NaN, lng=1.0, radius=Infinity, name=Y, active=true], work)
+locations.saveFence(10, FenceSaveDTO[id=null, lat=NaN, lng=1.0, radius=Infinity, name=Y, active=true], who)

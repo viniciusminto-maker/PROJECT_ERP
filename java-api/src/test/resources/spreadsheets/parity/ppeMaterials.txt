@@ -1,0 +1,49 @@
+# columns
+Column[title=Código, field=code, required=true, help=texto (até 40), example=LUVA01]
+Column[title=Descrição, field=description, required=true, help=, example=LUVA DE VAQUETA]
+Column[title=Tipo, field=type, required=false, help=EPI, UNIFORME, FERRAMENTA ou MATERIAL, example=EPI]
+Column[title=CA, field=caNumber, required=false, help=número do CA, example=]
+Column[title=CA manual, field=caManual, required=false, help=Sim para CA fora da base oficial, example=]
+Column[title=Validade do CA, field=caValidUntil, required=false, help=dd/mm/aaaa (CA manual), example=]
+Column[title=Fabricante, field=caManufacturer, required=false, help=, example=]
+Column[title=Troca (dias), field=replacementDays, required=false, help=, example=90]
+Column[title=Valor unitário, field=unitPrice, required=false, help=, example=12,50]
+Column[title=Estoque mínimo, field=minimumStock, required=false, help=, example=10]
+Column[title=Máximo por requisição, field=maxRequest, required=false, help=, example=]
+Column[title=Controla estoque, field=controlsStock, required=false, help=Sim ou Não (vazio = Sim), example=Sim]
+Column[title=Ativo, field=active, required=false, help=Sim ou Não (vazio = Sim), example=Sim]
+# export
+LUVA01 | DESCR LUVA01 | EPI | 12345 | Sim | 02/01/2031 | FABR | 90 | 12.50 | 10 |  | Sim | Sim
+BOTA | DESCR BOTA | FERRAMENTA | 999 | Não |  | FABR |  |  | 10 | 5 | Sim | Não
+# calls
+ppe.materials(true)
+# existing
+[bota, luva01]
+# calls
+ppe.materials(true)
+# import
+Result[row=2, key=luva01, action=UPDATED, message=null]
+Result[row=3, key=CAPA, action=CREATED, message=null]
+Result[row=4, key=SEMDESC, action=ERROR, message=Preencha "Descrição".]
+Result[row=5, key=X1, action=ERROR, message=Estoque mínimo: número inválido ("abc").]
+Result[row=6, key=BOTA, action=UPDATED, message=null]
+Result[row=7, key=X2, action=ERROR, message=CA inválido.]
+Result[row=8, key=X3, action=ERROR, message=Requisição inválida.]
+Result[row=9, key=X4, action=CREATED, message=null]
+Result[row=10, key=X5, action=ERROR, message=Requisição inválida.]
+Result[row=11, key=X6, action=ERROR, message=Requisição inválida.]
+Result[row=12, key=X7, action=CREATED, message=null]
+# calls
+ppe.materials(true)
+changeLog.around(PUT, /api/ppe/materials/1, MaterialSaveDTO[code=luva01, description=LUVA NOVA, type=PPE, caNumber=12345, caManual=true, caValidUntil=2031-01-02, caManufacturer=FABR, replacementDays=90, unitPrice=13.75, minimumStock=10, maxRequest=null, controlsStock=true, active=false], work)
+ppe.updateMaterial(1, MaterialSaveDTO[code=luva01, description=LUVA NOVA, type=PPE, caNumber=12345, caManual=true, caValidUntil=2031-01-02, caManufacturer=FABR, replacementDays=90, unitPrice=13.75, minimumStock=10, maxRequest=null, controlsStock=true, active=false])
+changeLog.around(POST, /api/ppe/materials, MaterialSaveDTO[code=CAPA, description=CAPA, type=UNIFORM, caNumber=null, caManual=null, caValidUntil=2031-02-01, caManufacturer=null, replacementDays=null, unitPrice=0.1, minimumStock=null, maxRequest=1234, controlsStock=true, active=null], work)
+ppe.createMaterial(MaterialSaveDTO[code=CAPA, description=CAPA, type=UNIFORM, caNumber=null, caManual=null, caValidUntil=2031-02-01, caManufacturer=null, replacementDays=null, unitPrice=0.1, minimumStock=null, maxRequest=1234, controlsStock=true, active=null])
+ppe.materials(true)
+changeLog.around(PUT, /api/ppe/materials/2, MaterialSaveDTO[code=BOTA, description=BOTA, type=TOOL, caNumber=999, caManual=true, caValidUntil=null, caManufacturer=FABR, replacementDays=null, unitPrice=null, minimumStock=10, maxRequest=5, controlsStock=true, active=false], work)
+ppe.updateMaterial(2, MaterialSaveDTO[code=BOTA, description=BOTA, type=TOOL, caNumber=999, caManual=true, caValidUntil=null, caManufacturer=FABR, replacementDays=null, unitPrice=null, minimumStock=10, maxRequest=5, controlsStock=true, active=false])
+changeLog.around(POST, /api/ppe/materials, MaterialSaveDTO[code=X4, description=X, type=null, caNumber=null, caManual=null, caValidUntil=2031-02-30, caManufacturer=null, replacementDays=null, unitPrice=null, minimumStock=null, maxRequest=null, controlsStock=null, active=null], work)
+ppe.createMaterial(MaterialSaveDTO[code=X4, description=X, type=null, caNumber=null, caManual=null, caValidUntil=2031-02-30, caManufacturer=null, replacementDays=null, unitPrice=null, minimumStock=null, maxRequest=null, controlsStock=null, active=null])
+ppe.materials(true)
+changeLog.around(POST, /api/ppe/materials, MaterialSaveDTO[code=X7, description=X, type=null, caNumber=null, caManual=null, caValidUntil=null, caManufacturer=null, replacementDays=null, unitPrice=1500.0, minimumStock=null, maxRequest=null, controlsStock=null, active=null], work)
+ppe.createMaterial(MaterialSaveDTO[code=X7, description=X, type=null, caNumber=null, caManual=null, caValidUntil=null, caManufacturer=null, replacementDays=null, unitPrice=1500.0, minimumStock=null, maxRequest=null, controlsStock=null, active=null])

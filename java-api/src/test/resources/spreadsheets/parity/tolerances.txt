@@ -1,0 +1,38 @@
+# columns
+Column[title=Código, field=code, required=true, help=número, example=1]
+Column[title=Descrição, field=description, required=true, help=, example=10 MINUTOS]
+Column[title=Entrada (min), field=entryMinutes, required=false, help=0 a 240, example=]
+Column[title=Entrada abate, field=entryDeduct, required=false, help=Sim ou Não, example=]
+Column[title=Intervalo (min), field=breakMinutes, required=false, help=0 a 240, example=]
+Column[title=Intervalo abate, field=breakDeduct, required=false, help=Sim ou Não, example=]
+Column[title=Saída (min), field=exitMinutes, required=false, help=0 a 240, example=]
+Column[title=Saída abate, field=exitDeduct, required=false, help=Sim ou Não, example=]
+Column[title=Diária (min), field=dailyMinutes, required=false, help=0 a 240, example=10]
+Column[title=Diária abate, field=dailyDeduct, required=false, help=Sim ou Não, example=]
+# export
+1 | 10 MIN | 10 | Sim |  | Não | 5 | Não | 10 | Sim
+# calls
+tolerances.list(LATE)
+# existing
+[1]
+# calls
+tolerances.list(LATE)
+# import
+Result[row=2, key=1, action=UPDATED, message=null]
+Result[row=3, key=2, action=ERROR, message=As tolerâncias devem ficar entre 0 e 240 minutos.]
+Result[row=4, key=3, action=ERROR, message=Use Sim ou Não (veio "talvez").]
+Result[row=5, key=0, action=ERROR, message=Informe o código da tolerância.]
+Result[row=6, key=1, action=UPDATED, message=null]
+Result[row=7, key=1, action=UPDATED, message=null]
+Result[row=8, key=1, action=ERROR, message=Requisição inválida.]
+# calls
+tolerances.list(LATE)
+changeLog.around(POST, /api/registrations/tolerances/late, ToleranceSaveDTO[id=4, code=1, description=DEZ, entryMinutes=10, entryDeduct=true, breakMinutes=7, breakDeduct=false, exitMinutes=5, exitDeduct=true, dailyMinutes=10, dailyDeduct=true], work)
+tolerances.save(LATE, ToleranceSaveDTO[id=4, code=1, description=DEZ, entryMinutes=10, entryDeduct=true, breakMinutes=7, breakDeduct=false, exitMinutes=5, exitDeduct=true, dailyMinutes=10, dailyDeduct=true], who)
+tolerances.list(LATE)
+changeLog.around(POST, /api/registrations/tolerances/late, ToleranceSaveDTO[id=4, code=1, description=X, entryMinutes=10, entryDeduct=true, breakMinutes=0, breakDeduct=false, exitMinutes=5, exitDeduct=false, dailyMinutes=10, dailyDeduct=true], work)
+tolerances.save(LATE, ToleranceSaveDTO[id=4, code=1, description=X, entryMinutes=10, entryDeduct=true, breakMinutes=0, breakDeduct=false, exitMinutes=5, exitDeduct=false, dailyMinutes=10, dailyDeduct=true], who)
+tolerances.list(LATE)
+changeLog.around(POST, /api/registrations/tolerances/late, ToleranceSaveDTO[id=4, code=1, description=X, entryMinutes=10, entryDeduct=true, breakMinutes=0, breakDeduct=false, exitMinutes=5, exitDeduct=false, dailyMinutes=10, dailyDeduct=true], work)
+tolerances.save(LATE, ToleranceSaveDTO[id=4, code=1, description=X, entryMinutes=10, entryDeduct=true, breakMinutes=0, breakDeduct=false, exitMinutes=5, exitDeduct=false, dailyMinutes=10, dailyDeduct=true], who)
+tolerances.list(LATE)

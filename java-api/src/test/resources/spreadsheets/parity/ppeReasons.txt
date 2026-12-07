@@ -1,0 +1,12 @@
+# columns
+Column[title=Código, field=code, required=false, help=, example=]
+Column[title=Descrição, field=description, required=false, help=, example=]
+Column[title=Tipo, field=type, required=false, help=Entrega, Devolução, Perda ou Descarte, example=]
+Column[title=Volta ao estoque, field=returnsToStock, required=false, help=, example=]
+Column[title=Ativo, field=active, required=false, help=, example=]
+# export
+1 | ENTREGA | Entrega | Não | Sim
+2 | DEVOLUCAO | Devolução | Sim | Sim
+3 | OUTRO |  | Não | Não
+# calls
+ppe.support()
