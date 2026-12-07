@@ -12,8 +12,8 @@ Sistema de ponto eletrônico (Portaria MTP 671/2021) com painel web, API em Java
 | `recursos/documentos/` | Estilos usados pela API ao gerar documentos e relatórios |
 | `ponto-mobile/` | App 2.x (Capacitor), substituído pelo `mobile/`; os modelos do rosto em `www/models` ainda são usados pelo painel |
 | `deploy/linux/` | Instalação e publicação no servidor Ubuntu (produção), backup e encerramento de cliente |
-| `migracao/` | Scripts da migração do Saturno (SQL Server → PostgreSQL) |
-| `importacao/` | Importação de cadastro do Saturno |
+| `migracao/` | Scripts da migração (SQL Server → PostgreSQL) |
+| `importacao/` | Importação de cadastro |
 | `scripts/` | Build do painel, ícones, PDFs e dicionário de dados (Node, só ferramentas) |
 | `tools/` | Testes automáticos (`npm test`) e utilitários (o link de fora é o Tailscale Funnel do servidor) |
 | `docs/` | Manual, API, dicionário de dados, mapas de telas, conformidade e o **[guia de manutenção](docs/MANUTENCAO.md)** |
