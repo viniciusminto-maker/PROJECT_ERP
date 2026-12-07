@@ -28,7 +28,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <lombok.version>1.18.42</lombok.version>
         <jooq.version>3.20.21</jooq.version>
-        <springdoc.version>3.0.3</springdoc.version>
+        <springdoc.version>3.2.1</springdoc.version>
         <archunit.version>1.4.1</archunit.version>
         <palantir.version>2.74.0</palantir.version>
     </properties>
