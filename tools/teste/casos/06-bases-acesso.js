@@ -32,7 +32,7 @@ module.exports = {
 
     // política de senha
     const login = 'teste.pol' + Date.now().toString(36);
-    r = await t.api('POST', '/api/users', { login, tenant: 'acme', password: 'senha1234' });
+    r = await t.api('POST', '/api/users', { login, tenant: 'acme', password: 'senha1234' }); // fraca de propósito: o teste de política espera recusa
     t.ok(r.s === 422, 'senha sem maiúscula/símbolo recusada');
     r = await t.api('POST', '/api/users', { login, tenant: 'acme' }); const uid = r.j.id, s0 = r.j.password;
     t.ok(r.s === 201 && /[A-Z]/.test(s0) && /[^A-Za-z0-9]/.test(s0), 'senha gerada cumpre a regra');

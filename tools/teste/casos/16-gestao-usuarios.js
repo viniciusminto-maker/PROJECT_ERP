@@ -1,6 +1,7 @@
 // Quem cria quem (03/11/2026): usuário da base cria usuários e aparelhos só na própria base; o restrito só com as empresas
 // dele; ninguém além do administrador (master) cria, promove ou mexe em administrador.
 'use strict';
+const { SENHA_1, SENHA_2 } = require('../senhas');
 module.exports = {
   nome: 'Gestão de usuários e aparelhos dentro da própria base (só administrador cria administrador)',
   async rodar(t) {
@@ -10,9 +11,9 @@ module.exports = {
     const [A, B] = emps, sufixo = Date.now().toString(36);
     // entra com um usuário novo (troca a senha provisória) e devolve o token
     const entrar = async (login, empresas, gerirUsuarios = true) => {
-      await t.api('POST', '/api/users', { login, tenant: 'acme', password: 'Teste#Senha1', companyIds: empresas, manageUsers: gerirUsuarios });
-      const L = await t.api('POST', '/api/auth/login', { username: login, password: 'Teste#Senha1' }, { token: null });
-      await t.api('POST', '/api/auth/changePassword', { currentPassword: 'Teste#Senha1', newPassword: 'Teste#Senha2' }, { token: L.j.token });
+      await t.api('POST', '/api/users', { login, tenant: 'acme', password: SENHA_1, companyIds: empresas, manageUsers: gerirUsuarios });
+      const L = await t.api('POST', '/api/auth/login', { username: login, password: SENHA_1 }, { token: null });
+      await t.api('POST', '/api/auth/changePassword', { currentPassword: SENHA_1, newPassword: SENHA_2 }, { token: L.j.token });
       return L.j.token;
     };
     const R = await entrar('restrito.' + sufixo, [A]);       // restrito à empresa A
@@ -61,9 +62,9 @@ module.exports = {
     t.ok(r.s === 403, 'senha de terceiro sem confirmar a própria senha é recusada', r.s);
     r = await t.api('POST', `/api/users/${idR1}/newPassword`, { password: 'Provis#Senha9', myPassword: 'errada' }, { token: R });
     t.ok(r.s === 403, 'senha de terceiro com a própria senha errada é recusada', r.s);
-    r = await t.api('POST', `/api/users/${idR1}/newPassword`, { myPassword: 'Teste#Senha2' }, { token: R });
+    r = await t.api('POST', `/api/users/${idR1}/newPassword`, { myPassword: SENHA_2 }, { token: R });
     t.ok(r.s === 422, 'quem não é administrador não gera senha de terceiro', r.s);
-    r = await t.api('POST', `/api/users/${idR1}/newPassword`, { password: 'Provis#Senha9', myPassword: 'Teste#Senha2' }, { token: R });
+    r = await t.api('POST', `/api/users/${idR1}/newPassword`, { password: 'Provis#Senha9', myPassword: SENHA_2 }, { token: R });
     t.ok(r.s === 200 && !r.j.password, 'com a própria senha: define a provisória e a API não devolve senha', r.j);
     const idU = (await t.db.query(`SELECT pk_id_usuario AS id FROM "${t.schema}".usuarios_api WHERE ds_login = $1`, ['base.' + sufixo])).rows[0].id;
     r = await t.api('PUT', `/api/users/${idU}`, { companyIds: [] }, { token: R });

@@ -1,5 +1,6 @@
 // Autorização e isolamento: usuário restrito a uma empresa, usuário comum x master, aparelho (QR) e troca de base
 'use strict';
+const { SENHA_1, SENHA_2 } = require('../senhas');
 module.exports = {
   nome: 'Autorização e isolamento entre empresas e clientes',
   async rodar(t) {
@@ -8,7 +9,7 @@ module.exports = {
       WHERE COALESCE(ck_excl_01170,false) = false AND fk_empr_hs_tb_01170 IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC LIMIT 2`)).rows;
     if (emps.length < 2) return t.ok(false, 'a cópia precisa de duas empresas com colaboradores');
     const [minha, outra] = emps;
-    const login = 'teste.restrito' + Date.now().toString(36), s1 = 'Teste#Senha1', s2 = 'Teste#Senha2';
+    const login = 'teste.restrito' + Date.now().toString(36), s1 = SENHA_1, s2 = SENHA_2;
     let r = await t.api('POST', '/api/users', { login, tenant: 'acme', password: s1, companyIds: [minha.e] });
     t.ok(r.s === 201, 'cria usuário restrito a uma empresa', r.j);
     let L = await t.api('POST', '/api/auth/login', { username: login, password: s1 }, { token: null });

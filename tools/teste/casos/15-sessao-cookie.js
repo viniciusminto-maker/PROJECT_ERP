@@ -1,11 +1,12 @@
 // Sessão do painel em cookie HttpOnly + anti-CSRF (BFF, revisão de 29/10/2026) e CSP estrita no index.html
 'use strict';
+const { SENHA_1, SENHA_2 } = require('../senhas');
 const cookies = h => (h.getSetCookie ? h.getSetCookie() : [h.get('set-cookie') || '']).filter(Boolean);
 const valor = (lista, nome) => { for (const c of lista) { const m = c.match(new RegExp('^' + nome + '=([^;]*)')); if (m) return m[1]; } return ''; };
 module.exports = {
   nome: 'Sessão do painel em cookie (HttpOnly, CSRF) e CSP',
   async rodar(t) {
-    const login = 'teste.cookie' + Date.now().toString(36), s1 = 'Teste#Senha1', s2 = 'Teste#Senha2';
+    const login = 'teste.cookie' + Date.now().toString(36), s1 = SENHA_1, s2 = SENHA_2;
     await t.api('POST', '/api/users', { login, tenant: 'acme', password: s1 });
     let L = await t.api('POST', '/api/auth/login', { username: login, password: s1 }, { token: null });
     await t.api('POST', '/api/auth/changePassword', { currentPassword: s1, newPassword: s2 }, { token: L.j.token });

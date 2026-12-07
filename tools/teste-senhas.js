@@ -6,6 +6,7 @@
  *   - NR-1 desligado por padrão: leitura não passa, /pessoa dá 403; ligar exige master e base legal; fica registrado
  * Rode:  node tools/teste-senhas.js [banco] [urlJava]   (padrão paridade_t, :3200) */
 require('dotenv').config();
+const { SENHA_MASTER } = require('./teste/senhas');
 const crypto = require('crypto');
 const { Pool } = require('pg');
 const { MASTER, TENANTS } = require('../dbconfig');
@@ -85,9 +86,9 @@ const guardada = async l => (await db.query(`SELECT ds_senha, ds_senha_off FROM 
         ok('entra com a nova', (await login(u1, 'Nova#Senha99')).status === 200);
         ok('recusa a anterior', (await login(u1, s1)).status === 401);
         const id1 = (await db.query(`SELECT pk_id_usuario AS id FROM ${S}.usuarios_api WHERE ds_login = $1`, [u1])).rows[0].id;
-        r = await chamar(`/api/users/${id1}/newPassword`, { method: 'POST', auth: M, body: { password: 'Master#2024x' } });
-        ok('master define nova senha', r.status === 200 && (await login(u1, 'Master#2024x')).status === 200);
-        ok('senha do master é provisória (vencida)', (await login(u1, 'Master#2024x')).j.passwordExpired === true);
+        r = await chamar(`/api/users/${id1}/newPassword`, { method: 'POST', auth: M, body: { password: SENHA_MASTER } });
+        ok('master define nova senha', r.status === 200 && (await login(u1, SENHA_MASTER)).status === 200);
+        ok('senha do master é provisória (vencida)', (await login(u1, SENHA_MASTER)).j.passwordExpired === true);
         // o resto do teste usa essa senha como se o usuário já tivesse trocado
         await db.query(`UPDATE ${S}.usuarios_api SET dt_senha = NOW() WHERE pk_id_usuario = $1`, [id1]);
 
@@ -123,7 +124,7 @@ const guardada = async l => (await db.query(`SELECT ds_senha, ds_senha_off FROM 
         r = await chamar('/api/auth/me?token=' + tok);
         ok('?token= recusado', r.status === 401, String(r.status));
         ok('cabeçalho aceito', (await chamar('/api/auth/me', { auth: M })).status === 200);
-        const t2 = (await login(u1, 'Master#2024x')).j.token;
+        const t2 = (await login(u1, SENHA_MASTER)).j.token;
         await fetch(JAVA + '/api/auth/logout?token=' + t2, { method: 'POST' });
         ok('logout com ?token= não derruba a sessão', (await chamar('/api/auth/me', { auth: 'Bearer ' + t2 })).status === 200);
         await chamar('/api/auth/logout', { method: 'POST', auth: 'Bearer ' + t2 });
@@ -145,7 +146,7 @@ const guardada = async l => (await db.query(`SELECT ds_senha, ds_senha_off FROM 
         r = await chamar(`/api/nr1/companies/${p.emp}`, { method: 'PUT', auth: M, body: { active: true } });
         // regra de negócio: 422 (era 400), mesma mensagem
         ok('ligar sem base legal é recusado', r.status === 422 && /base legal/.test(r.j.message), JSON.stringify(r.j));
-        const naoMaster = (await login(u1, 'Master#2024x')).j.token;
+        const naoMaster = (await login(u1, SENHA_MASTER)).j.token;
         r = await chamar(`/api/nr1/companies/${p.emp}`, { method: 'PUT', auth: 'Bearer ' + naoMaster, body: { active: true, legalBasis: 'teste de base legal' } });
         ok('quem não é master não liga', r.status === 403, String(r.status));
         r = await chamar(`/api/nr1/companies/${p.emp}`, { method: 'PUT', auth: M, body: { active: true, legalBasis: 'Teste automático: base legal fictícia', ...RESP } });
@@ -162,7 +163,7 @@ const guardada = async l => (await db.query(`SELECT ds_senha, ds_senha_off FROM 
         const B0 = (Array.isArray(r.j) ? r.j : []).find(b => b.ids.includes('acme'));
         ok('lista as bases com as empresas e as batidas de hoje', r.status === 200 && B0 && B0.companies.length > 0 && B0.companies.every(e => 'punchesToday' in e && 'employees' in e), JSON.stringify((Array.isArray(r.j) ? r.j : []).map(b => b.name)));
         ok('bases que dividem o schema aparecem juntas', B0 && B0.ids.includes('empresa2'), B0 && B0.name);
-        ok('quem não é master não vê', (await chamar('/api/nr1/keys', { auth: 'Bearer ' + (await login(u1, 'Master#2024x')).j.token })).status === 403);
+        ok('quem não é master não vê', (await chamar('/api/nr1/keys', { auth: 'Bearer ' + (await login(u1, SENHA_MASTER)).j.token })).status === 403);
         ok('ligar sem base legal é recusado (todas as bases)', (await chamar(`/api/nr1/keys/acme/${p.emp}`, { method: 'PUT', auth: M, body: { active: true } })).status === 422);
         ok('base inexistente dá 404', (await chamar(`/api/nr1/keys/nada/${p.emp}`, { method: 'PUT', auth: M, body: { active: false, ...RESP } })).status === 404);
         const vinc = async () => { const f = await chamar('/api/sync/faces', { auth: 'Device ' + dev }); return (Array.isArray(f.j) ? f.j : []).flatMap(i => i.links || []); }; // contrato novo: links[].{employeeId, nr1}
@@ -180,38 +181,38 @@ const guardada = async l => (await db.query(`SELECT ds_senha, ds_senha_off FROM 
         ok('desliga todas as empresas da base', r.status === 200 && r.j.companies > 0 && (await vinc()).every(v => v.nr1 === false), JSON.stringify(r.j));
 
         console.log('\n6) autenticador (2 fatores)');
-        const s6 = (await login(u1, 'Master#2024x')).j.token, U = 'Bearer ' + s6;
+        const s6 = (await login(u1, SENHA_MASTER)).j.token, U = 'Bearer ' + s6;
         r = await chamar('/api/auth/mfa', { auth: U });
         ok('começa desligado e não obrigatório', r.status === 200 && r.j.enabled === false && r.j.required === false, JSON.stringify(r.j));
         ok('iniciar com a senha errada é recusado', (await chamar('/api/auth/mfa/start', { method: 'POST', auth: U, body: { password: 'x' } })).status === 422);
-        r = await chamar('/api/auth/mfa/start', { method: 'POST', auth: U, body: { password: 'Master#2024x' } });
+        r = await chamar('/api/auth/mfa/start', { method: 'POST', auth: U, body: { password: SENHA_MASTER } });
         const seg = r.j.secret;
         ok('iniciar devolve a chave e o otpauth://', r.status === 200 && /^[A-Z2-7]{32}$/.test(seg || '') && /^otpauth:\/\/totp\/PROJECT_ERP%20Lite:/.test(r.j.uri), r.j.uri);
-        ok('ainda não pede código no login', (await login(u1, 'Master#2024x')).status === 200);
+        ok('ainda não pede código no login', (await login(u1, SENHA_MASTER)).status === 200);
         ok('ativar com código errado é recusado', (await chamar('/api/auth/mfa/activate', { method: 'POST', auth: U, body: { code: '000000' } })).status === 422);
         const agora = Math.floor(Date.now() / 30000);
         r = await chamar('/api/auth/mfa/activate', { method: 'POST', auth: U, body: { code: totp(seg, agora) } });
         ok('ativar com o código certo', r.status === 200, JSON.stringify(r.j));
         const gm = (await db.query(`SELECT ck_mfa, ds_mfa_segredo, ds_mfa_pendente FROM ${S}.usuarios_api WHERE ds_login = $1`, [u1])).rows[0];
         ok('segredo cifrado no banco (nada da chave em claro)', gm.ck_mfa && /^v1:/.test(gm.ds_mfa_segredo) && !gm.ds_mfa_segredo.includes(seg) && gm.ds_mfa_pendente === null);
-        r = await login(u1, 'Master#2024x');
+        r = await login(u1, SENHA_MASTER);
         ok('senha sozinha não entra: pede o código', r.status === 401 && r.j.code === 'MFA_CODE_REQUIRED' && !r.j.token, JSON.stringify(r.j));
-        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: 'Master#2024x', code: '123456' } });
+        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: SENHA_MASTER, code: '123456' } });
         ok('código errado é recusado', r.status === 401 && r.j.code === 'MFA_CODE_INVALID');
         r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: 'Errada999', code: totp(seg, agora + 1) } });
         ok('senha errada com código certo é recusada (e não queima o código)', r.status === 401 && r.j.code === 'INVALID_CREDENTIALS');
-        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: 'Master#2024x', code: totp(seg, agora) } });
+        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: SENHA_MASTER, code: totp(seg, agora) } });
         ok('o código já usado no cadastro não entra de novo', r.status === 401);
-        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: 'Master#2024x', code: totp(seg, agora + 1) } });
+        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: SENHA_MASTER, code: totp(seg, agora + 1) } });
         ok('senha + código novo entra', r.status === 200 && !!r.j.token, JSON.stringify(r.j).slice(0, 80));
-        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: 'Master#2024x', code: totp(seg, agora + 1) } });
+        r = await chamar('/api/auth/login', { method: 'POST', body: { username: u1, password: SENHA_MASTER, code: totp(seg, agora + 1) } });
         ok('o mesmo código não entra duas vezes', r.status === 401);
-        ok('desligar exige o código', (await chamar('/api/auth/mfa/disable', { method: 'POST', auth: U, body: { password: 'Master#2024x', code: '000000' } })).status === 422);
+        ok('desligar exige o código', (await chamar('/api/auth/mfa/disable', { method: 'POST', auth: U, body: { password: SENHA_MASTER, code: '000000' } })).status === 422);
         ok('quem não é master não desliga o de outro', (await chamar(`/api/users/${id1}/disableMfa`, { method: 'POST', auth: U })).status === 403);
         r = await chamar(`/api/users/${id1}/disableMfa`, { method: 'POST', auth: M });
         ok('master desliga (celular perdido)', r.status === 200, JSON.stringify(r.j));
         ok('e derruba as sessões do usuário', (await chamar('/api/auth/me', { auth: U })).status === 401);
-        ok('depois entra só com a senha', (await login(u1, 'Master#2024x')).status === 200);
+        ok('depois entra só com a senha', (await login(u1, SENHA_MASTER)).status === 200);
 
         console.log('\n7) auditoria da Maya');
         const pergunta = 'teste de auditoria ' + sufixo;

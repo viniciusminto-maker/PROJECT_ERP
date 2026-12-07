@@ -2,6 +2,7 @@
 // 1) sem token, 2) token de aparelho, 3) usuário restrito pedindo dado de outra empresa.
 // Rota nova que não entra na regra quebra o teste: ou ganha a proteção, ou entra de propósito numa das listas abaixo.
 'use strict';
+const { SENHA_1, SENHA_2 } = require('../senhas');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
@@ -77,7 +78,7 @@ module.exports = {
       GROUP BY 1 ORDER BY count(*) DESC LIMIT 2`)).rows;
     if (emps.length < 2) return t.ok(false, 'a cópia precisa de duas empresas com colaboradores');
     const [minha, outra] = emps.map(x => x.e);
-    const login = 'teste.matriz' + Date.now().toString(36), s1 = 'Teste#Senha1', s2 = 'Teste#Senha2';
+    const login = 'teste.matriz' + Date.now().toString(36), s1 = SENHA_1, s2 = SENHA_2;
     r = await t.api('POST', '/api/users', { login, tenant: 'acme', password: s1, companyIds: [minha] });
     const L = await t.api('POST', '/api/auth/login', { username: login, password: s1 }, { token: null });
     await t.api('POST', '/api/auth/changePassword', { currentPassword: s1, newPassword: s2 }, { token: L.j.token });
