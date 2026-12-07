@@ -1,0 +1,9 @@
+/* Documentos: o visual vem do CSS do painel atual (legado/05-tema-projecterp.css: doc-*).
+ * Só fica o traço entre passos quando não há o <i class="lin"> do painel atual (assistente de cadastros/Parametros.tsx). */
+.doc-passos > div + div::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: #121721;
+  margin-right: 8px;
+}

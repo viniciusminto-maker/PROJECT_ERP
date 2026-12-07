@@ -1,0 +1,14 @@
+/* Cadastros auxiliares: o visual vem do CSS do painel antigo (src/legado/01-cadastros.css e 05-tema-projecterp.css). */
+/* indicador de alterações não salvas no editor de calendário (o antigo não tinha) */
+.cad-sujo {
+  color: var(--warn-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+/* campos dentro das tabelas antigas (.tabela) ainda usadas por outras telas */
+.tabela select,
+.tabela input:not([type="checkbox"]):not([type="radio"]) {
+  border: 1px solid var(--borda-forte);
+  border-radius: 6px;
+  padding: 4px 6px;
+}

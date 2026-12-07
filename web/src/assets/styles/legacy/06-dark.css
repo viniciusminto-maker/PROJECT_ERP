@@ -1,0 +1,302 @@
+/* =====================================================================
+ * Tema escuro — camada final (carregada por ÚLTIMO, depois do tema do painel).
+ * As cores das telas já foram convertidas arquivo a arquivo (fundo, texto e borda); aqui ficam a identidade do tema:
+ * fundo com brilho, cabeçalho, cor principal em gradiente (ciano -> índigo -> violeta), campos, rolagem e impressão.
+ * ===================================================================== */
+:root {
+  color-scheme: dark;
+  --dk-fundo: #05070d;
+  --dk-quadro: rgba(12, 18, 33, 0.78);
+  --dk-cartao: #131c33;
+  --dk-linha: #25314d;
+  --dk-texto: #e6ebf5;
+  --dk-suave: #93a3c0;
+  --dk-ciano: #22d3ee;
+  --dk-indigo: #6366f1;
+  --dk-violeta: #a855f7;
+  --dk-grad: linear-gradient(135deg, #22d3ee 0%, #6366f1 55%, #a855f7 100%);
+
+  /* cor principal do painel (botões e realces): do azul-marinho para o índigo */
+  --navy-bg: #0a1020;
+  --navy-hover-bg: #17213b;
+  --navy-2-bg: #121b31;
+  --navy-fg: #e6ebf5;
+  --navy-bd: #3b4a6b;
+  --orange-bg: #5b5cf0;
+  --orange-dark-bg: #4a48e0;
+  --orange-fg: #a5b4fc;
+  --orange-dark-fg: #c7d2fe;
+  --orange-bd: #6366f1;
+  --teal-fg: #5eead4;
+  --teal-dark-fg: #5eead4;
+  --teal-borda-bd: #24405a;
+  --text-fg: #e6ebf5;
+  --text-muted-fg: #93a3c0;
+  --text-dim-fg: #6f7f9d;
+  --suave-fg: #93a3c0;
+  --page-bg-bg: transparent;
+}
+
+html,
+body {
+  background:
+    radial-gradient(1100px 560px at 12% -8%, rgba(34, 211, 238, 0.11), transparent 62%),
+    radial-gradient(900px 520px at 108% 6%, rgba(139, 92, 246, 0.13), transparent 58%),
+    radial-gradient(900px 600px at 50% 120%, rgba(59, 130, 246, 0.1), transparent 60%),
+    var(--dk-fundo) !important;
+  background-attachment: fixed !important;
+  color: var(--dk-texto);
+}
+::selection {
+  background: rgba(99, 102, 241, 0.55);
+  color: #fff;
+}
+
+/* ---------- cabeçalho ---------- */
+.app-header {
+  background: linear-gradient(90deg, rgba(8, 12, 24, 0.92), rgba(14, 20, 38, 0.92) 50%, rgba(8, 12, 24, 0.92));
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+}
+.app-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.7), rgba(168, 85, 247, 0.7), transparent);
+  pointer-events: none;
+}
+.app-logo .lg-icon:not(.logo-img) {
+  background: var(--dk-grad);
+}
+#brand-nome {
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #e6ebf5, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.app-nav button,
+.app-nav a {
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.app-nav a {
+  text-decoration: none;
+}
+.app-nav button:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.app-nav button.active {
+  background: var(--dk-grad);
+  color: #fff;
+  box-shadow:
+    0 6px 18px rgba(99, 102, 241, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.app-nav .nav-registrar {
+  background: linear-gradient(135deg, #2dd4bf, #22d3ee) !important;
+  color: #04121a !important;
+  -webkit-text-fill-color: #04121a;
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.35);
+}
+.app-user,
+.app-sair,
+.app-base,
+.app-empresa {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.app-user .av {
+  background: var(--dk-grad);
+  color: #fff;
+}
+
+/* ---------- moldura, menu lateral e cartões ---------- */
+.app-body::before {
+  background: var(--dk-quadro);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.app-body::after {
+  background: transparent;
+}
+.sidebar {
+  background: rgba(16, 24, 44, 0.86);
+  border-color: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.sidebar a,
+.sidebar button {
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.sidebar a.active,
+.sidebar button.active {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.2), rgba(99, 102, 241, 0.2) 60%, rgba(168, 85, 247, 0.14));
+  color: #fff;
+  box-shadow: inset 2px 0 0 var(--dk-ciano);
+}
+.sidebar a.active i,
+.sidebar button.active i {
+  color: var(--dk-ciano);
+}
+.page-head,
+.panel-card,
+.filter-bar,
+.data-table,
+.card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- botões ---------- */
+.btn.pink,
+.btn.primary {
+  background: var(--dk-grad) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow:
+    0 6px 18px rgba(99, 102, 241, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn.pink:hover:not(:disabled),
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.12) saturate(1.1);
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 26px rgba(99, 102, 241, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn.ghost:hover {
+  border-color: var(--dk-ciano);
+  color: #fff;
+}
+
+/* ---------- campos ---------- */
+/* base (especificidade zero): só vale para campo que nenhuma regra do painel estilizou */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), select, textarea) {
+  background-color: #0d1424;
+  color: var(--dk-texto);
+  border: 1px solid var(--dk-linha);
+  border-radius: 8px;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+select,
+textarea {
+  color-scheme: dark;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--dk-ciano) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16) !important;
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #5f6e8c;
+}
+input:-webkit-autofill,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--dk-texto);
+  box-shadow: 0 0 0 1000px #0d1424 inset;
+  caret-color: var(--dk-texto);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--dk-indigo);
+}
+a {
+  color: #8ab4ff;
+}
+
+/* ---------- rolagem ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3a5c transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2c3a5c;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #3d4f7a;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ---------- mapa (Leaflet): escurece os ladrilhos claros ---------- */
+.leaflet-container {
+  background: #0b1120;
+}
+.leaflet-tile {
+  filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(1.05) saturate(0.6);
+}
+.leaflet-control,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--dk-cartao) !important;
+  color: var(--dk-texto) !important;
+}
+.leaflet-bar a {
+  background: var(--dk-cartao) !important;
+  color: var(--dk-texto) !important;
+  border-color: var(--dk-linha) !important;
+}
+
+/* ---------- "papel": relatório, PDF e assinatura continuam claros (são documentos) ---------- */
+.rp,
+.epi-ass canvas,
+.doc-pdf-pag canvas {
+  color-scheme: light;
+}
+.rp {
+  color: #1e293b;
+  background: #fff;
+}
+.rp small,
+.rp .muted {
+  color: #64748b;
+}
+
+/* ---------- impressão: sempre preto no branco ---------- */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #999 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

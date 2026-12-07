@@ -1,0 +1,69 @@
+/* Fechamento de período: o visual vem do CSS do painel antigo (legado/02-tratamento.css e 05-tema-projecterp.css: fp-*).
+   Aqui ficam só as classes que outras telas ainda usam (fp-abas, fp-ck, fp-prog, fp-erros) e a barra do lote (sem regra no antigo). */
+.fp-abas {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--borda-bd);
+  margin-bottom: 14px;
+}
+.fp-abas button {
+  border: 0;
+  background: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--suave-fg);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.fp-abas button.ativa {
+  color: var(--navy-fg);
+  border-bottom-color: var(--teal-bd);
+}
+.fp-lote {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.fp-prog {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fp-prog .barra {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--fundo);
+  overflow: hidden;
+}
+.fp-prog .barra i {
+  display: block;
+  height: 100%;
+  background: var(--teal-bg);
+  transition: width 0.4s;
+}
+.fp-erros summary {
+  cursor: pointer;
+  color: var(--vermelho-fg);
+  font-size: 13px;
+}
+.fp-erros div {
+  font-size: 12.5px;
+  padding: 2px 0 2px 12px;
+}
+.fp-ck {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.fp-ck input {
+  margin-top: 3px;
+}
+@media (max-width: 480px) {
+  .fp-lista {
+    grid-template-columns: 1fr;
+  }
+}

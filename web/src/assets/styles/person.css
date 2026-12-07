@@ -1,0 +1,24 @@
+/* Cadastro de pessoa: a tela usa o CSS do painel atual (#modal-novo.cf-pw, cf-bloco, fgrid, px-hist...).
+   Sobram só as classes ainda usadas por outras telas (ps-titulo em epi, ps-sel em cadastros/Parametros). */
+.ps-titulo {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--suave-fg);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--borda-bd);
+}
+.ps-sel {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.ps-sel select {
+  flex: 1;
+  min-width: 0;
+}
+.ps-sel .btn {
+  min-height: 38px;
+  padding: 0 10px;
+}

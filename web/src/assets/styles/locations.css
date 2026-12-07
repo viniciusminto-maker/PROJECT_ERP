@@ -1,0 +1,149 @@
+/* Mensagens para o app e aulas do professor (pessoa/Extras.tsx). Locais de registro e cerca virtual usam o CSS do painel atual (legado: loc-*, cerca-*). */
+.msg-it {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #31685c;
+  border-left: 4px solid var(--teal-bd);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: #181f2d;
+}
+.msg-it b {
+  display: block;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+.msg-it small {
+  display: block;
+  color: var(--suave-fg);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.msg-it.off {
+  opacity: 0.55;
+  border-left-color: #313b50;
+}
+
+.aulas-faixas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  border: 1px solid var(--borda-bd);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.aulas-dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.aulas-dia {
+  padding: 6px 0;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.aulas-semana {
+  border: 1px dashed var(--borda-bd);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.aulas-semana summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--suave-fg);
+}
+.aula-x {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--vermelho-fg);
+  font-weight: 700;
+  padding: 0 2px;
+}
+.mini-cal {
+  border: 1px solid var(--borda-bd);
+  border-radius: 10px;
+  padding: 8px;
+  user-select: none;
+  max-width: 380px;
+}
+.mini-cal .mc-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.mini-cal .mc-topo button,
+.mini-cal .mc-rodape button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.mini-cal .mc-sem,
+.mini-cal .mc-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+.mini-cal .mc-sem span {
+  font-size: 11px;
+  color: var(--suave-fg);
+}
+.mini-cal .mc-dia {
+  position: relative;
+  border: 1px solid transparent;
+  background: none;
+  border-radius: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.mini-cal .mc-dia:hover {
+  background: rgba(31, 195, 164, 0.12);
+}
+.mini-cal .mc-dia.hoje {
+  border-color: #404c68;
+}
+.mini-cal .mc-dia.tem {
+  background: rgba(37, 99, 235, 0.08);
+  font-weight: 600;
+}
+.mini-cal .mc-dia i {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 9px;
+  font-style: normal;
+  color: var(--azul-fg);
+}
+.mini-cal .mc-dia.sel {
+  background: var(--teal-bg);
+  color: #fff;
+  font-weight: 600;
+}
+.mini-cal .mc-dia.sel i {
+  color: #fff;
+}
+.mini-cal .mc-dia.ver {
+  outline: 2px solid var(--azul-bd);
+  outline-offset: -2px;
+}
+.mini-cal .mc-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--suave-fg);
+}

@@ -1,0 +1,10 @@
+/* Rotinas (o visual vem do CSS do painel atual em src/legado: pd-*, pa-*, mg-*, fgrid, data-table) */
+.cad-grade-rot {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+}
+.cad-grade-rot .campo {
+  min-width: 0;
+}

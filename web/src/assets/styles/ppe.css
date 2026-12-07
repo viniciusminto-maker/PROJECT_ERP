@@ -1,0 +1,75 @@
+/* EPI e materiais: o visual vem de legado/05-tema-projecterp.css (epi-*). Aqui só o que o legado não tem. */
+/* busca/sugestões e filtro reaproveitados por outras telas (Logs, Calendários, cadastros/base, rotinas) */
+.epi-busca {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.epi-busca > input {
+  flex: 1;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 40px;
+  font-size: 15px;
+}
+.epi-sug {
+  position: absolute;
+  z-index: 25;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #181f2d;
+  border: 1px solid var(--borda-bd);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+  max-height: 340px;
+  overflow: auto;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+}
+.epi-sug.estatica {
+  position: static;
+  box-shadow: none;
+}
+.epi-sug button {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 9px 12px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--borda-bd);
+}
+.epi-sug button:hover {
+  background: #16263b;
+}
+.epi-sug button b {
+  display: block;
+}
+.epi-sug button small {
+  display: block;
+  color: var(--suave-fg);
+}
+.epi-filtro {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+}
+/* linha clicável do painel (trocas) é um botão: sem a cara de botão, como a div do painel antigo */
+button.epi-pl {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #394d60;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}

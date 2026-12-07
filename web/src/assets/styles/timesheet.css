@@ -1,0 +1,7 @@
+/* Tratamento de ponto: o visual vem do CSS do painel antigo (legado/02-tratamento.css: tr-*, mini-cal, sa-*).
+   Aqui só o que o React precisa a mais: o fundo invisível que fecha o menu da batida ao clicar fora. */
+.tr-menu-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 1065;
+}

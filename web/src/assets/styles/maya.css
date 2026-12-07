@@ -1,0 +1,38 @@
+/* Maya e passo a passo: o visual vem do CSS do painel atual (legado: ia-*, tut-*). Aqui só o que o painel novo acrescenta. */
+@media print {
+  .ia-bt,
+  .ia-painel,
+  .tut-alvo,
+  .tut-card {
+    display: none !important;
+  }
+}
+
+/* Maya na barra de cima ("Maya (IA)"): o botão é uma pílula verde-água e a janela abre logo abaixo, à direita */
+.app-nav .nav-maya {
+  background: rgba(31, 195, 164, 0.16);
+  border: 1px solid #1fc3a4;
+  color: #fff;
+}
+.app-nav .nav-maya i {
+  color: #6fe8d1;
+}
+.app-nav .nav-maya:hover {
+  background: #1fc3a4;
+}
+.app-nav .nav-maya:hover i {
+  color: #fff;
+}
+.ia-painel {
+  top: 70px !important;
+  right: 20px !important;
+  left: auto !important;
+  bottom: auto !important;
+}
+@media (max-width: 700px) {
+  .ia-painel {
+    top: 64px !important;
+    right: 8px !important;
+    left: 8px !important;
+  }
+}

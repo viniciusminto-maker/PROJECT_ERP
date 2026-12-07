@@ -1,0 +1,42 @@
+/* Relatórios: filtros (rel-*), conteúdo (.rp, rp-*) e tot-eventos vêm do CSS do painel antigo (legado/03-relatorios.css + 05-tema-projecterp.css).
+   Aqui fica só o que o antigo não tinha: a prévia do arquivo fiscal e a impressão na própria página (o antigo abria outra janela). */
+.fis-previa {
+  max-height: 320px;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+/* impressão: só o relatório (o resto do painel some); a orientação vem de um <style> com @page posto na hora */
+@media print {
+  .app-header,
+  .sidebar,
+  .side-toggle,
+  .page-head,
+  .rel-filtros,
+  .toast,
+  .nao-imprime {
+    display: none !important;
+  }
+  .app,
+  .app-body {
+    display: block !important;
+  }
+  .main-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .rel-saida {
+    border: 0 !important;
+    padding: 0;
+    background: #181f2d !important;
+    overflow: visible;
+  }
+  body {
+    background: #181f2d;
+  }
+}

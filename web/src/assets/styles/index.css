@@ -1,0 +1,294 @@
+/*
+ * O visual vem do painel atual, copiado sem mudanças para src/legado/*.css (importados por último no main.tsx, com o
+ * tema-projecterp.css no fim). Aqui fica só o que o React precisa a mais: o menu lateral e o "Registrar ponto" usam
+ * links (o painel atual usa <button>), então os links recebem as mesmas regras; e alguns auxiliares neutros de layout.
+ */
+:root {
+  /* nomes curtos usados por estilos inline das telas novas (mesmas cores do painel atual) */
+  --suave: #5b6b82; --suave-bg: #5b6b82; --suave-fg: #a0acbc; --suave-bd: #5b6b82;
+  --borda: #e3e8ef; --borda-bg: #121721; --borda-fg: #e3e8ef; --borda-bd: #2c3447;
+  --vermelho: #ef4444; --vermelho-bg: #ef4444; --vermelho-fg: #ef4444; --vermelho-bd: #ef4444;
+  --verde: #10b981; --verde-bg: #10b981; --verde-fg: #6af2c5; --verde-bd: #10b981;
+  --amarelo: #f59e0b; --amarelo-bg: #f59e0b; --amarelo-fg: #f59e0b; --amarelo-bd: #f59e0b;
+  --azul: #3b82f6; --azul-bg: #3b82f6; --azul-fg: #3b82f6; --azul-bd: #3b82f6;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ---------- barra superior: "Registrar ponto" e usuário são links ---------- */
+.app-logo {
+  text-decoration: none;
+}
+.app-nav a.nav-registrar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.app-user {
+  text-decoration: none;
+}
+.app-direita {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.app-empresa {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(48, 56, 72, 0.2);
+  color: #cbd5e1;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-base {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(48, 56, 72, 0.2);
+  color: #fff;
+  border: 0;
+  max-width: 220px;
+}
+.app-base option {
+  color: #c2c9d8;
+}
+.app-sair {
+  background: var(--navy-2-bg, #26334f);
+  color: #fff;
+  border: 1px solid #3a4867;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+  flex: none;
+}
+.app-sair:hover {
+  background: var(--navy-hover-bg, #2a3858);
+}
+@media (max-width: 1560px) {
+  .app-nav a.nav-registrar {
+    margin-left: 6px;
+    padding: 7px 12px;
+  }
+}
+@media (max-width: 1024px) {
+  .app-nav a.nav-registrar {
+    font-size: 0 !important;
+    padding: 8px 10px !important;
+    flex-shrink: 0;
+    margin-left: 0 !important;
+  }
+  .app-nav a.nav-registrar i {
+    font-size: 18px !important;
+  }
+  .app-empresa,
+  .app-base {
+    display: none;
+  }
+}
+
+/* ---------- menu lateral: itens são links (mesmas regras de ".sidebar button" do painel atual e do tema) ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+.sidebar a {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--text-fg);
+  font-size: 12.5px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  transition: all 0.12s;
+  margin-bottom: 2px;
+  text-decoration: none;
+}
+.sidebar a i {
+  font-size: 16px;
+  color: var(--navy-fg);
+  flex-shrink: 0;
+}
+.sidebar a:hover {
+  background: var(--teal-claro-bg);
+}
+.sidebar a.active {
+  background: var(--navy-bg);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(30, 42, 68, 0.25);
+}
+.sidebar a.active i {
+  color: #fff;
+}
+.sidebar .side-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  font-family: inherit;
+}
+.sidebar .contador {
+  margin-left: auto;
+  background: var(--teal-bg);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 0 7px;
+}
+.sidebar .side-rodape {
+  margin-top: auto;
+  margin-bottom: 0;
+  border-top: 1px solid var(--border-bd);
+  padding-top: 8px;
+}
+.sidebar .side-rodape a {
+  color: var(--text-muted-fg);
+  font-size: 12px;
+}
+body.menu-mini .sidebar a {
+  font-size: 0;
+  justify-content: center;
+  padding: 9px 0;
+  gap: 0;
+}
+body.menu-mini .sidebar a i {
+  font-size: 18px;
+}
+body.menu-mini .sidebar .contador {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .sidebar {
+    display: flex !important;
+  }
+  .sidebar a {
+    font-size: 0 !important;
+    justify-content: center !important;
+    padding: 9px 0 !important;
+    gap: 0 !important;
+  }
+  .sidebar a i {
+    font-size: 18px;
+  }
+  .sidebar .contador {
+    display: none;
+  }
+  body.menu-aberto .sidebar a {
+    font-size: 13px !important;
+    justify-content: flex-start !important;
+    padding: 9px 12px !important;
+    gap: 10px !important;
+  }
+  body.menu-aberto .sidebar .contador {
+    display: inline;
+  }
+}
+/* espaço no fim do menu lateral para o botão da Maya (canto inferior esquerdo, como no painel atual) */
+.sidebar {
+  padding-bottom: 62px;
+}
+
+/* ---------- auxiliares neutros (só arrumação; a aparência é a das classes do painel atual) ---------- */
+.suave {
+  color: var(--text-muted-fg);
+}
+.linha {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.pilha {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rolagem {
+  overflow-x: auto;
+}
+.f.vazio input,
+.f.vazio select,
+.f.vazio textarea {
+  border-color: var(--red-bd) !important;
+}
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--blue-fg);
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: left;
+  font: inherit;
+}
+.aviso.erro {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--red-fg);
+}
+.aviso.ok {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #79f4d1;
+}
+.login-err {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--red-fg);
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+.login-err.info {
+  background: #16263b;
+  border-color: #1c477d;
+  color: #748fe7;
+}
+.carregando {
+  color: var(--text-muted-fg);
+  font-size: 13.5px;
+  text-align: center;
+  padding: 50px;
+}
+.miniatura {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--page-bg-bg);
+  cursor: zoom-in;
+}
+.foto-grande {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 8px;
+  background: #181f2d;
+}

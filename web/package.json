@@ -1,0 +1,37 @@
+{
+  "name": "web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "node --test --experimental-strip-types src/utils/timesheet/hours.test.ts src/utils/persons/rules.test.ts src/utils/closure/rules.test.ts src/utils/reports/formats.test.ts src/utils/registrations/rules.test.ts src/utils/dashboards/data.test.ts src/utils/clocking/faceExpression.test.ts src/utils/ai/target.test.ts src/utils/ai/maya.test.ts src/utils/clocking/clockIn.test.ts src/utils/closure/companies.test.ts src/utils/dashboards/dashboard.test.ts src/utils/dashboards/nr1.test.ts src/utils/documents/format.test.ts src/utils/fiscal/files.test.ts src/utils/locations/format.test.ts src/utils/persons/extras.test.ts src/utils/persons/person.test.ts src/utils/persons/sections.test.ts src/utils/ppe/dashboard.test.ts src/utils/ppe/delivery.test.ts src/utils/ppe/files.test.ts src/utils/ppe/materials.test.ts src/utils/ppe/registrations.test.ts src/utils/ppe/stock.test.ts src/utils/registrations/calendars.test.ts src/utils/registrations/companies.test.ts src/utils/registrations/others.test.ts src/utils/registrations/parameters.test.ts src/utils/registrations/schedules.test.ts src/utils/reports/reportConfig.test.ts src/utils/requests/rules.test.ts src/utils/routines/collective.test.ts src/utils/routines/daily.test.ts src/utils/routines/format.test.ts src/utils/routines/maintenance.test.ts src/utils/routines/payroll.test.ts src/utils/tenants/format.test.ts src/utils/timesheet/dialogs.test.ts src/utils/timesheet/grid.test.ts src/utils/timesheet/navigation.test.ts src/utils/users/rules.test.ts src/service/api.test.ts src/utils/changeLog/params.test.ts src/utils/spreadsheets/rows.test.ts",
+    "preview": "vite preview",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\""
+  },
+  "dependencies": {
+    "@tabler/icons-webfont": "3.50.0",
+    "@vladmandic/face-api": "1.7.13",
+    "leaflet": "1.9.4",
+    "pdfjs-dist": "4.10.38",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.5"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.12",
+    "@types/node": "^24.19.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "prettier": "3.6.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  }
+}

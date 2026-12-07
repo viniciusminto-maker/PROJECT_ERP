@@ -1,0 +1,14 @@
+/* Painéis e NR-1: o visual (db-*) vem do CSS do painel atual em src/legado/03-relatorios.css; aqui só a barrinha do NR-1 */
+.nr1-barra {
+  display: inline-block;
+  width: 52px;
+  height: 7px;
+  border-radius: 4px;
+  background: #121721;
+  vertical-align: middle;
+  overflow: hidden;
+}
+.nr1-barra span {
+  display: block;
+  height: 100%;
+}
