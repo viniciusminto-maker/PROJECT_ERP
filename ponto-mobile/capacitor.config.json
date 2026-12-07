@@ -1,0 +1,9 @@
+{
+  "appId": "com.projecterp.pontoweb",
+  "appName": "PROJECT_ERP",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": false
+  }
+}

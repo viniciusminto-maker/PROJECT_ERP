@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rede só cifrada (https). http só para o próprio app (localhost, onde o Capacitor serve as telas).
+     App 2.1 (30/10/2026, N11): o http da rede interna (192.168.0.87:3000) fechou. No Wi-Fi da empresa o app usa
+     https://192.168.0.87:3443, e para esse endereço só vale o certificado da casa (res/raw/projecterp_interno_ca.crt,
+     gerado por projecterp-https-interno.sh no servidor; a chave dele não sai de lá). Fora da empresa, o link do Tailscale
+     usa as autoridades normais do Android. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">192.168.0.87</domain>
+        <trust-anchors>
+            <certificates src="@raw/projecterp_interno_ca" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

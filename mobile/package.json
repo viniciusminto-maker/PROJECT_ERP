@@ -1,0 +1,53 @@
+{
+  "name": "projecterp-ponto",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "expo": "~58.0.23",
+    "expo-asset": "~58.0.20",
+    "expo-audio": "~58.0.12",
+    "expo-camera": "~58.0.14",
+    "expo-constants": "~58.0.15",
+    "expo-crypto": "~58.0.7",
+    "expo-file-system": "~58.0.13",
+    "expo-haptics": "~58.0.7",
+    "expo-image-picker": "~58.0.10",
+    "expo-linear-gradient": "~58.0.4",
+    "expo-linking": "~58.0.16",
+    "expo-location": "~58.0.20",
+    "expo-network": "~58.0.4",
+    "expo-router": "~58.0.30",
+    "expo-secure-store": "~58.0.2",
+    "expo-sharing": "~58.0.22",
+    "expo-splash-screen": "~58.0.14",
+    "expo-sqlite": "~58.0.15",
+    "expo-status-bar": "~58.0.4",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
+    "react-native-webview": "14.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
+    "prettier": "3.6.2",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types services/recognition.test.ts services/qr.test.ts services/nr1.test.ts services/ppe/warehouse.test.ts utils/timeClock.test.ts utils/enrichment.test.ts utils/appState.test.ts utils/warehouse.test.ts utils/timesheet.test.ts utils/hr.test.ts utils/dates.test.ts utils/text.test.ts utils/errors.test.ts api/request.test.ts api/auth/mapper.test.ts services/ppe/queueSend.test.ts api/mappers.test.ts storage/legacyPpe.test.ts storage/legacyWarehouse.test.ts storage/migrations.test.ts storage/secretMigration.test.ts utils/webViewBridge.test.ts utils/countdown.test.ts utils/punch.test.ts utils/async.test.ts services/pdfLoader.test.ts api/punches/nr1.test.ts utils/employment.test.ts utils/object.test.ts",
+    "lint": "eslint .",
+    "format": "prettier --write \"{app,api,components,constants,context,hooks,services,storage,types,utils}/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"{app,api,components,constants,context,hooks,services,storage,types,utils}/**/*.{ts,tsx}\""
+  },
+  "private": true
+}
