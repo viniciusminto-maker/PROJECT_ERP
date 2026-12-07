@@ -1,0 +1,71 @@
+name: iOS build
+
+# Gera o app iOS num macOS do GitHub, sem Mac e sem conta Apple (detalhes em mobile/IOS.md):
+# - PROJECT_ERP_Ponto_simulador.zip -> simulador iOS (Appetize.io), assinado para rodar localmente
+# - PROJECT_ERP_Ponto_ios.ipa  -> aparelho real em nuvem de teste (LambdaTest), que reassina o app
+# Os arquivos vão para um rascunho de release (a cota de artefatos da conta está cheia).
+on:
+  push:
+    branches: ['build/ios-**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Xcode mais novo
+        working-directory: .
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+      - run: npm ci
+      - name: Projeto nativo iOS
+        run: npx expo prebuild --platform ios --clean --no-install
+      - name: Pods
+        run: cd ios && pod install
+      - name: Compilar (aparelho, sem assinatura)
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(basename "$WS" .xcworkspace)
+          echo "SCHEME=$SCHEME" >> "$GITHUB_ENV"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -40
+          mkdir -p out/Payload
+          cp -R build/device/Build/Products/Release-iphoneos/*.app out/Payload/
+          (cd out && zip -qry PROJECT_ERP_Ponto_ios.ipa Payload && rm -rf Payload)
+      - name: Compilar para simulador
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(basename "$WS" .xcworkspace)
+          # assinado "para rodar localmente" (identidade "-", sem conta Apple): é assim que o Xcode grava no
+          # executável as permissões simuladas (application-identifier etc.) que o simulador exige para o
+          # Keychain. Sem isso o SecureStore falha com "A required entitlement isn't present".
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/sim             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual PROVISIONING_PROFILE_SPECIFIER= build | tail -40
+          APP=$(ls -d build/sim/Build/Products/Release-iphonesimulator/*.app)
+          BIN="$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")"
+          # a seção __TEXT,__entitlements leva o plist das permissões simuladas
+          grep -aq '<key>application-identifier</key>' "$BIN" || { echo "::error::executável sem permissões simuladas (Keychain vai falhar)"; exit 1; }
+          echo "permissões simuladas gravadas no executável"
+          codesign --verify --verbose "$APP"
+          (cd "$(dirname "$APP")" && zip -qry "$GITHUB_WORKSPACE/mobile/out/PROJECT_ERP_Ponto_simulador.zip" "$(basename "$APP")")
+      - name: Anexar a um rascunho de release (a cota de artefatos da conta está cheia)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-teste-${GITHUB_SHA::7}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" out/* --draft --prerelease --target "$GITHUB_SHA"             --title "iOS teste ${GITHUB_SHA::7}" --notes "Sem assinatura. Só para teste em nuvem (LambdaTest)." -R "$GITHUB_REPOSITORY"

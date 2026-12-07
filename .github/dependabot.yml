@@ -1,0 +1,18 @@
+# Atualização de dependências (SEC-SUPPLY): abre PR semanal com as versões novas; o CI (ci.yml) compila e testa.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /java-api
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /ponto-mobile
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

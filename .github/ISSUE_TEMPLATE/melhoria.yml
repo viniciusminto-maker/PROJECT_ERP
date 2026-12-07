@@ -1,0 +1,20 @@
+name: Melhoria
+description: Funcionalidade nova ou mudança
+labels: [melhoria]
+body:
+  - type: textarea
+    id: problema
+    attributes: { label: Qual problema resolve, description: "Quem usa, em que tela, com que frequência" }
+    validations: { required: true }
+  - type: textarea
+    id: proposta
+    attributes: { label: Proposta }
+    validations: { required: true }
+  - type: checkboxes
+    id: dados
+    attributes:
+      label: Dados
+      options:
+        - label: Envolve dado pessoal ou sensível (rosto, CPF, saúde, GPS) — precisa de conferência LGPD
+        - label: Muda o banco (migração)
+        - label: Muda o app (APK novo)

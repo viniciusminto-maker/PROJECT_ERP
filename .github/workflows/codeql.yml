@@ -1,0 +1,40 @@
+# Análise estática (SAST) do código — revisão de conformidade: "CI sem análise estática".
+# CodeQL da GitHub: Java (java-api) e JavaScript (painel e app). Resultados em Security > Code scanning.
+# Só manual (Actions > CodeQL > Run workflow) enquanto o code scanning não estiver ativado no repositório: sem ele o envio
+# do resultado falha em todo push. Ao levar o repositório para a organização (com code scanning), volte o push/PR.
+name: CodeQL
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: java-kotlin
+            build-mode: manual
+          - language: javascript-typescript
+            build-mode: none
+    steps:
+      - uses: actions/checkout@v5
+      - if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-extended
+      - if: matrix.language == 'java-kotlin'
+        working-directory: java-api
+        run: chmod +x mvnw && ./mvnw -B -q package -DskipTests
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

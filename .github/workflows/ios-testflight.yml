@@ -1,0 +1,45 @@
+name: iOS TestFlight
+
+# App iOS assinado pela conta Apple (equipe 3XRPT78973), gerado no EAS da Expo (conta acme)
+# e enviado ao TestFlight. As chaves da Apple ficam guardadas no EAS, nunca no repositório.
+# Pré-requisitos (uma vez, ver mobile/IOS.md): segredo EXPO_TOKEN no GitHub e "eas credentials" / "eas submit" feitos
+# por quem tem acesso à conta Apple.
+on:
+  workflow_dispatch:
+    inputs:
+      enviar:
+        description: 'Enviar ao TestFlight depois do build'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - name: Conferir o token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          [ -n "$EXPO_TOKEN" ] || { echo "::error::Falta o segredo EXPO_TOKEN (ver IOS.md)"; exit 1; }
+          npx --yes eas-cli@latest whoami
+      - name: Build e envio
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          EXTRA=""
+          [ "${{ inputs.enviar }}" = "true" ] && EXTRA="--auto-submit"
+          npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --wait $EXTRA

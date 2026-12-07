@@ -1,0 +1,9 @@
+[Unit]
+Description=PROJECT_ERP - vigia do link publico (religa o Tailscale Funnel se cair)
+After=network-online.target tailscaled.service projecterp-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/projecterp-vigia-link.sh
+TimeoutStartSec=6min

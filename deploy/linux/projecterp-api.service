@@ -1,0 +1,24 @@
+[Unit]
+Description=PROJECT_ERP - API Java (sem Node)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=projecterp
+Group=projecterp
+WorkingDirectory=/opt/projecterp
+Environment=PROJECT_ERP_RAIZ=/opt/projecterp
+Environment=TZ=America/Sao_Paulo
+ExecStart=/usr/bin/java -Xms128m -Xmx1g -Duser.timezone=America/Sao_Paulo -Dfile.encoding=UTF-8 -jar /opt/projecterp/projecterp-api.jar
+Restart=always
+RestartSec=3
+# o serviço não precisa de mais nada do sistema
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/projecterp /tmp
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

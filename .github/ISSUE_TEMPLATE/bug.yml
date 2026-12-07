@@ -1,0 +1,28 @@
+name: Problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Não cole CPF, foto, senha, token ou qualquer dado de colaborador aqui. Use o número de referência do erro (ex.: 4LXJVY)."
+  - type: input
+    id: onde
+    attributes: { label: Onde, description: "Tela do site, tela do app ou rota da API" }
+    validations: { required: true }
+  - type: textarea
+    id: passos
+    attributes: { label: Passos para acontecer de novo }
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes: { label: O que era esperado e o que aconteceu }
+    validations: { required: true }
+  - type: input
+    id: referencia
+    attributes: { label: Número de referência do erro (se apareceu) }
+  - type: dropdown
+    id: gravidade
+    attributes:
+      label: Gravidade
+      options: ["Baixa", "Média", "Alta (ponto/fechamento parado)", "Segurança ou dado pessoal (avise também pelo SECURITY.md)"]
+    validations: { required: true }
